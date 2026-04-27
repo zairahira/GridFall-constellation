@@ -1,0 +1,18 @@
+{
+  "id": "tutorial-05",
+  "name": "Stone Bridge",
+  "grid": {
+    "rows": 4,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "g", "g", "b"],
+      ["b", "b", "s", "y", "y"],
+      ["p", "p", "g", "r", "r"],
+      ["g", "y", "y", "b", "p"]
+    ]
+  },
+  "goal": {
+    "tiles": 12,
+    "moves": 7
+  }
+}

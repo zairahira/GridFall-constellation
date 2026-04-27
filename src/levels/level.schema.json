@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://calm-collapse.local/level.schema.json",
+  "title": "Calm Collapse Level",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["grid", "goal"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rows", "cols", "cells"],
+      "properties": {
+        "rows": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cols": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cells": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": ["string", "null"],
+              "enum": ["", "s", "b", "g", "p", "y", "r", "fb", "fg", "fp", "fy", "fr", null]
+            }
+          }
+        }
+      }
+    },
+    "goal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tiles", "moves"],
+      "properties": {
+        "tiles": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "moves": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}
+

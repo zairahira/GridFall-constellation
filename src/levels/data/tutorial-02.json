@@ -1,0 +1,20 @@
+{
+  "id": "tutorial-02",
+  "name": "Break the Ice",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "g", "g", "y"],
+      ["p", "fr", "g", "y", "y"],
+      ["p", "r", "r", "fb", "b"],
+      ["g", "g", "p", "b", "b"],
+      ["y", "p", "p", "r", "r"]
+    ]
+  },
+  "goal": {
+    "tiles": 10,
+    "moves": 6
+  }
+}
+

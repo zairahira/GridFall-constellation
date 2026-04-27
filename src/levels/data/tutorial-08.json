@@ -1,0 +1,19 @@
+{
+  "id": "tutorial-08",
+  "name": "Grand Challenge",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "g", "b", "b"],
+      ["r", "fr", "g", "fg", "b"],
+      ["y", "y", "p", "p", "r"],
+      ["y", "fy", "p", "fp", "r"],
+      ["g", "g", "y", "y", "b"]
+    ]
+  },
+  "goal": {
+    "tiles": 16,
+    "moves": 10
+  }
+}
