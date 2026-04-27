@@ -1,0 +1,18 @@
+{
+  "id": "level-17",
+  "name": "Precision Play",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "r", "b", "b"],
+      ["r", "r", "g", "g", "b"],
+      ["p", "p", "g", "y", "y"],
+      ["p", "p", "p", "y", "y"],
+      ["g", "g", "g", "r", "r"]
+    ]
+  },
+  "goal": { "colors": { "red": 5, "green": 4, "blue": 3 }, "moves": 9 },
+  "rules": { "minGroupSize": 3 },
+  "stars": { "three": 3, "two": 1 }
+}

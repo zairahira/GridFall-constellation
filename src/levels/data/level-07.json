@@ -1,6 +1,6 @@
 {
-  "id": "tutorial-07",
-  "name": "Fortress",
+  "id": "level-07",
+  "name": "Stone Garden",
   "grid": {
     "rows": 5,
     "cols": 5,
@@ -12,8 +12,6 @@
       ["g", "b", "b", "r", "r"]
     ]
   },
-  "goal": {
-    "tiles": 14,
-    "moves": 9
-  }
+  "goal": { "tiles": 14, "moves": 9 },
+  "stars": { "three": 3, "two": 1 }
 }

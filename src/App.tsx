@@ -6,7 +6,7 @@ import {
   useGameController,
   type GameControllerEvent,
 } from './controller';
-import { type TapResolution } from './engine';
+import { computeStarsEarned, type TapResolution } from './engine';
 import { starterLevels } from './levels';
 import {
   loadProgress,
@@ -34,13 +34,22 @@ const SETTINGS_DEFAULTS = {
   showDebugPanel: false,
 };
 
+const REJECTION_LABELS: Record<string, string> = {
+  'out-of-bounds': 'Out of bounds.',
+  'not-a-normal-tile': 'Tap a normal tile.',
+  'group-too-small': 'Group too small.',
+  'color-limit-exceeded': 'Color pop limit reached.',
+  'game-over': 'Game over.',
+};
+
 const getResolutionLabel = (resolution: TapResolution | null): string => {
   if (!resolution) {
-    return 'Tap any connected group of 2+ normal tiles.';
+    return 'Tap any connected group of normal tiles.';
   }
 
   if (!resolution.changed) {
-    return `Rejected: ${resolution.rejectedReason ?? 'unknown'}.`;
+    const reason = resolution.rejectedReason ?? 'unknown';
+    return REJECTION_LABELS[reason] ?? `Rejected: ${reason}.`;
   }
 
   return [
@@ -104,6 +113,10 @@ function App() {
     () => new Set(loadProgress().completedLevelIds),
   );
 
+  const [levelStars, setLevelStars] = useState<Record<string, number>>(
+    () => loadProgress().levelStars,
+  );
+
   const autoAdvanceKeyRef = useRef<string | null>(null);
   const lastEndKeyRef = useRef('');
 
@@ -126,8 +139,9 @@ function App() {
     saveProgress({
       completedLevelIds: [...completedLevelIds],
       currentLevelId: snapshot.currentLevel.id ?? null,
+      levelStars,
     });
-  }, [completedLevelIds, snapshot.currentLevel.id]);
+  }, [completedLevelIds, levelStars, snapshot.currentLevel.id]);
 
   // Analytics: level_start on level change
   const prevLevelIdRef = useRef<string | undefined>(undefined);
@@ -155,12 +169,23 @@ function App() {
 
     if (status === 'win') {
       const levelId = snapshot.currentLevel.id!;
+      const earned = computeStarsEarned(
+        snapshot.gameState.movesLeft,
+        snapshot.gameState.stars,
+      );
       setCompletedLevelIds((prev) => {
         if (prev.has(levelId)) return prev;
         const next = new Set(prev);
         next.add(levelId);
         return next;
       });
+      if (earned > 0) {
+        setLevelStars((prev) => {
+          const previousBest = prev[levelId] ?? 0;
+          if (earned <= previousBest) return prev;
+          return { ...prev, [levelId]: earned };
+        });
+      }
       trackEvent({
         type: 'level_complete',
         levelId,
@@ -248,6 +273,7 @@ function App() {
           totalLevels={levelProgress.totalLevels}
           completedCount={completedLevelIds.size}
           completedLevelIds={completedLevelIds}
+          levelStars={levelStars}
           nextLevel={levelProgress.nextLevel}
           resolutionLabel={getResolutionLabel(snapshot.lastResolution)}
           eventLabel={getEventLabel(snapshot.pendingEvents)}
@@ -285,6 +311,11 @@ function App() {
               'Current Level'
             }
             nextLevel={levelProgress.nextLevel}
+            starsEarned={
+              snapshot.currentLevel.id
+                ? (levelStars[snapshot.currentLevel.id] ?? 0)
+                : 0
+            }
             onReset={handleReset}
             onNextLevel={handleNextLevel}
           />

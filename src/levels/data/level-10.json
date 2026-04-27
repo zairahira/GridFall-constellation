@@ -1,0 +1,17 @@
+{
+  "id": "level-10",
+  "name": "Color Code",
+  "grid": {
+    "rows": 5,
+    "cols": 6,
+    "cells": [
+      ["r", "r", "r", "g", "g", "g"],
+      ["r", "b", "b", "g", "y", "y"],
+      ["b", "b", "r", "r", "y", "p"],
+      ["p", "p", "p", "r", "y", "p"],
+      ["p", "g", "g", "b", "b", "b"]
+    ]
+  },
+  "goal": { "colors": { "red": 5, "green": 4, "blue": 4 }, "moves": 11 },
+  "stars": { "three": 4, "two": 2 }
+}

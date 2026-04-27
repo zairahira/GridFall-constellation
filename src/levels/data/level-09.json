@@ -1,0 +1,17 @@
+{
+  "id": "level-09",
+  "name": "True Colors",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "r", "b", "b"],
+      ["r", "g", "g", "b", "b"],
+      ["g", "g", "y", "y", "b"],
+      ["p", "p", "y", "r", "r"],
+      ["p", "p", "p", "y", "y"]
+    ]
+  },
+  "goal": { "colors": { "red": 4, "blue": 4 }, "moves": 9 },
+  "stars": { "three": 4, "two": 2 }
+}

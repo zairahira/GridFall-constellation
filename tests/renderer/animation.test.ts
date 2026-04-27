@@ -1,15 +1,30 @@
 import { type GameControllerSnapshot } from '../../src/controller';
-import { createEmptyCell, createTileCell, type Grid, type Position } from '../../src/engine';
-import { createInvalidTapFeedback, createMotionProfile, createPreGravityGrid, createTurnAnimationSpec } from '../../src/renderer';
+import {
+  createEmptyCell,
+  createTileCell,
+  type Grid,
+  type Position,
+} from '../../src/engine';
+import {
+  createInvalidTapFeedback,
+  createMotionProfile,
+  createPreGravityGrid,
+  createTurnAnimationSpec,
+} from '../../src/renderer';
 
-const createSnapshot = (overrides: Partial<GameControllerSnapshot>): GameControllerSnapshot => ({
+const createSnapshot = (
+  overrides: Partial<GameControllerSnapshot>,
+): GameControllerSnapshot => ({
   levels: [],
   currentLevel: {
     id: 'level-a',
     grid: {
       rows: 2,
       cols: 2,
-      cells: [['r', 'r'], ['fr', '']],
+      cells: [
+        ['r', 'r'],
+        ['fr', ''],
+      ],
     },
     goal: {
       tiles: 2,
@@ -22,11 +37,15 @@ const createSnapshot = (overrides: Partial<GameControllerSnapshot>): GameControl
       [createTileCell('red', false), createEmptyCell()],
     ],
     tilesCleared: 2,
+    colorsCleared: { blue: 0, green: 0, purple: 0, yellow: 0, red: 2 },
+    colorPopsRemaining: {},
     movesLeft: 1,
     goal: {
       tiles: 2,
       moves: 2,
     },
+    limits: {},
+    minGroupSize: 2,
     status: 'win',
     endReason: 'goal-reached',
     levelId: 'level-a',
@@ -101,7 +120,11 @@ describe('renderer animation helpers', () => {
       turnId: 3,
     });
 
-    const spec = createTurnAnimationSpec(startGrid, snapshot, createMotionProfile(false));
+    const spec = createTurnAnimationSpec(
+      startGrid,
+      snapshot,
+      createMotionProfile(false),
+    );
 
     expect(spec).not.toBeNull();
     expect(spec?.turnId).toBe(3);

@@ -1,0 +1,18 @@
+{
+  "id": "level-18",
+  "name": "Glacial Logic",
+  "grid": {
+    "rows": 5,
+    "cols": 6,
+    "cells": [
+      ["r", "r", "r", "b", "b", "g"],
+      ["r", "g", "g", "g", "b", "g"],
+      ["p", "p", "fg", "b", "b", "g"],
+      ["p", "p", "p", "y", "y", "y"],
+      ["g", "g", "g", "r", "r", "y"]
+    ]
+  },
+  "goal": { "colors": { "red": 5, "blue": 4, "green": 4 }, "moves": 12 },
+  "rules": { "minGroupSize": 3 },
+  "stars": { "three": 4, "two": 2 }
+}

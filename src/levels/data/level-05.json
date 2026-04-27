@@ -1,6 +1,6 @@
 {
-  "id": "tutorial-05",
-  "name": "Stone Bridge",
+  "id": "level-05",
+  "name": "Stepping Stones",
   "grid": {
     "rows": 4,
     "cols": 5,
@@ -11,8 +11,6 @@
       ["g", "y", "y", "b", "p"]
     ]
   },
-  "goal": {
-    "tiles": 12,
-    "moves": 7
-  }
+  "goal": { "tiles": 12, "moves": 7 },
+  "stars": { "three": 2, "two": 1 }
 }

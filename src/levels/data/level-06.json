@@ -1,6 +1,6 @@
 {
-  "id": "tutorial-06",
-  "name": "Ice Curtain",
+  "id": "level-06",
+  "name": "Ice Wall",
   "grid": {
     "rows": 5,
     "cols": 4,
@@ -12,8 +12,6 @@
       ["p", "g", "y", "b"]
     ]
   },
-  "goal": {
-    "tiles": 12,
-    "moves": 8
-  }
+  "goal": { "tiles": 12, "moves": 8 },
+  "stars": { "three": 3, "two": 1 }
 }

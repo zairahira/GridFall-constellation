@@ -1,7 +1,19 @@
-import { createGameState, resolveTap, type LevelDefinition, type Position } from '../engine';
-import type { GameController, GameControllerEvent, GameControllerSnapshot } from './types';
+import {
+  createGameState,
+  resolveTap,
+  type LevelDefinition,
+  type Position,
+} from '../engine';
+import type {
+  GameController,
+  GameControllerEvent,
+  GameControllerSnapshot,
+} from './types';
 
-const resolveLevel = (levels: LevelDefinition[], levelId?: string): LevelDefinition => {
+const resolveLevel = (
+  levels: LevelDefinition[],
+  levelId?: string,
+): LevelDefinition => {
   if (levels.length === 0) {
     throw new Error('Game controller requires at least one level.');
   }
@@ -19,7 +31,9 @@ const resolveLevel = (levels: LevelDefinition[], levelId?: string): LevelDefinit
   return level;
 };
 
-const buildEvents = (snapshot: GameControllerSnapshot): GameControllerEvent[] => {
+const buildEvents = (
+  snapshot: GameControllerSnapshot,
+): GameControllerEvent[] => {
   const resolution = snapshot.lastResolution;
 
   if (!resolution || !resolution.changed) {
@@ -50,14 +64,21 @@ const buildEvents = (snapshot: GameControllerSnapshot): GameControllerEvent[] =>
     });
   }
 
-  if (snapshot.gameState.status === 'win' && snapshot.gameState.endReason === 'goal-reached') {
+  if (
+    snapshot.gameState.status === 'win' &&
+    snapshot.gameState.endReason === 'goal-reached'
+  ) {
     events.push({
       type: 'win',
       reason: snapshot.gameState.endReason,
     });
   }
 
-  if (snapshot.gameState.status === 'lose' && snapshot.gameState.endReason) {
+  if (
+    snapshot.gameState.status === 'lose' &&
+    snapshot.gameState.endReason &&
+    snapshot.gameState.endReason !== 'goal-reached'
+  ) {
     events.push({
       type: 'lose',
       reason: snapshot.gameState.endReason,
@@ -67,7 +88,10 @@ const buildEvents = (snapshot: GameControllerSnapshot): GameControllerEvent[] =>
   return events;
 };
 
-export const createGameController = (levels: LevelDefinition[], initialLevelId?: string): GameController => {
+export const createGameController = (
+  levels: LevelDefinition[],
+  initialLevelId?: string,
+): GameController => {
   const listeners = new Set<() => void>();
   let interactionId = 0;
   let turnId = 0;

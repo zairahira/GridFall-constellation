@@ -1,22 +1,45 @@
-import type { GameState } from '../engine';
-import type { LevelDefinition } from '../engine';
+import {
+  computeStarsEarned,
+  type GameState,
+  type LevelDefinition,
+} from '../engine';
 import { getEndStateCopy } from './model';
 
 interface BoardOverlayProps {
   gameState: GameState;
   currentLevelName: string;
   nextLevel: LevelDefinition | null;
+  starsEarned: number;
   onReset: () => void;
   onNextLevel: () => void;
 }
 
-export const BoardOverlay = ({ gameState, currentLevelName, nextLevel, onReset, onNextLevel }: BoardOverlayProps) => {
+const renderStars = (earned: number, total = 3): string =>
+  '★'.repeat(earned) + '☆'.repeat(Math.max(0, total - earned));
+
+export const BoardOverlay = ({
+  gameState,
+  currentLevelName,
+  nextLevel,
+  starsEarned,
+  onReset,
+  onNextLevel,
+}: BoardOverlayProps) => {
   if (gameState.status === 'playing') {
     return null;
   }
 
   const copy = getEndStateCopy(gameState);
   const nextLabel = nextLevel?.name ?? nextLevel?.id ?? 'Finish';
+  const turnStars =
+    gameState.status === 'win' && gameState.stars
+      ? computeStarsEarned(gameState.movesLeft, gameState.stars)
+      : 0;
+  const bestStars = Math.max(starsEarned, turnStars);
+  const tilesGoalDisplay =
+    typeof gameState.goal.tiles === 'number'
+      ? `${gameState.tilesCleared} / ${gameState.goal.tiles}`
+      : `${gameState.tilesCleared}`;
 
   return (
     <div className="board-overlay">
@@ -24,12 +47,19 @@ export const BoardOverlay = ({ gameState, currentLevelName, nextLevel, onReset, 
         <p className="overlay-kicker">{currentLevelName}</p>
         <h2>{copy.title}</h2>
         <p className="overlay-body">{copy.body}</p>
+        {gameState.stars ? (
+          <p
+            className="overlay-stars"
+            aria-label={`Stars earned: ${turnStars} of 3`}
+          >
+            {renderStars(turnStars)}
+            {bestStars > turnStars ? ` (best ${renderStars(bestStars)})` : ''}
+          </p>
+        ) : null}
         <div className="overlay-metrics">
           <div>
             <span className="stat-label">Cleared</span>
-            <strong>
-              {gameState.tilesCleared} / {gameState.goal.tiles}
-            </strong>
+            <strong>{tilesGoalDisplay}</strong>
           </div>
           <div>
             <span className="stat-label">Moves Left</span>
@@ -37,11 +67,19 @@ export const BoardOverlay = ({ gameState, currentLevelName, nextLevel, onReset, 
           </div>
         </div>
         <div className="overlay-actions">
-          <button className="action-button action-button--secondary" onClick={onReset} type="button">
+          <button
+            className="action-button action-button--secondary"
+            onClick={onReset}
+            type="button"
+          >
             Restart Level
           </button>
           {gameState.status === 'win' && nextLevel ? (
-            <button className="action-button" onClick={onNextLevel} type="button">
+            <button
+              className="action-button"
+              onClick={onNextLevel}
+              type="button"
+            >
               Next: {nextLabel}
             </button>
           ) : null}

@@ -7,7 +7,13 @@ import {
   type Graphics as GraphicsInstance,
   type Ticker,
 } from 'pixi.js';
-import { cloneGrid, type Cell, type Grid, type Position, type RejectedTapReason } from '../engine';
+import {
+  cloneGrid,
+  type Cell,
+  type Grid,
+  type Position,
+  type RejectedTapReason,
+} from '../engine';
 import type { GameControllerSnapshot } from '../controller';
 import {
   createHiddenDestinationSet,
@@ -72,15 +78,18 @@ interface InvalidFeedbackState {
   elapsedMs: number;
 }
 
-const clamp = (value: number, min: number, max: number): number => Math.max(min, Math.min(max, value));
+const clamp = (value: number, min: number, max: number): number =>
+  Math.max(min, Math.min(max, value));
 
 const easeOutCubic = (value: number): number => 1 - (1 - value) ** 3;
-const easeInOutCubic = (value: number): number => (value < 0.5 ? 4 * value * value * value : 1 - (-2 * value + 2) ** 3 / 2);
+const easeInOutCubic = (value: number): number =>
+  value < 0.5 ? 4 * value * value * value : 1 - (-2 * value + 2) ** 3 / 2;
 
 const tintForReason: Record<RejectedTapReason, number> = {
   'out-of-bounds': 0xfb7185,
   'not-a-normal-tile': 0xf59e0b,
   'group-too-small': 0xfb7185,
+  'color-limit-exceeded': 0xf472b6,
   'game-over': 0x94a3b8,
 };
 
@@ -101,11 +110,27 @@ const drawRoundedRect = (
   graphics
     .roundRect(0, 0, size, size, cornerRadius)
     .fill({ color: fillColor, alpha })
-    .stroke({ width: strokeWidth, color: strokeColor, alpha: Math.min(1, alpha + 0.05) });
+    .stroke({
+      width: strokeWidth,
+      color: strokeColor,
+      alpha: Math.min(1, alpha + 0.05),
+    });
 };
 
-const drawStone = (graphics: GraphicsInstance, size: number, cornerRadius: number) => {
-  drawRoundedRect(graphics, size, cornerRadius, 0x334155, 0x94a3b8, Math.max(2, size * 0.04), 1);
+const drawStone = (
+  graphics: GraphicsInstance,
+  size: number,
+  cornerRadius: number,
+) => {
+  drawRoundedRect(
+    graphics,
+    size,
+    cornerRadius,
+    0x334155,
+    0x94a3b8,
+    Math.max(2, size * 0.04),
+    1,
+  );
   graphics
     .moveTo(size * 0.18, size * 0.28)
     .lineTo(size * 0.42, size * 0.16)
@@ -123,7 +148,12 @@ const drawStone = (graphics: GraphicsInstance, size: number, cornerRadius: numbe
     .stroke({ width: Math.max(1, size * 0.025), color: 0xf8fafc, alpha: 0.18 });
 };
 
-const drawTile = (graphics: GraphicsInstance, cell: Extract<Cell, { type: 'tile' }>, size: number, cornerRadius: number) => {
+const drawTile = (
+  graphics: GraphicsInstance,
+  cell: Extract<Cell, { type: 'tile' }>,
+  size: number,
+  cornerRadius: number,
+) => {
   const fillColor = TILE_COLORS[cell.color];
   const shadowColor = TILE_SHADOWS[cell.color];
 
@@ -137,7 +167,13 @@ const drawTile = (graphics: GraphicsInstance, cell: Extract<Cell, { type: 'tile'
     .stroke({ width: Math.max(2, size * 0.04), color: 0xffffff, alpha: 0.16 });
 
   graphics
-    .roundRect(size * 0.12, size * 0.12, size * 0.76, size * 0.22, cornerRadius * 0.8)
+    .roundRect(
+      size * 0.12,
+      size * 0.12,
+      size * 0.76,
+      size * 0.22,
+      cornerRadius * 0.8,
+    )
     .fill({ color: 0xffffff, alpha: cell.color === 'yellow' ? 0.24 : 0.18 });
 
   if (!cell.frozen) {
@@ -145,33 +181,89 @@ const drawTile = (graphics: GraphicsInstance, cell: Extract<Cell, { type: 'tile'
   }
 
   graphics
-    .roundRect(size * 0.05, size * 0.05, size * 0.9, size * 0.82, cornerRadius * 0.9)
+    .roundRect(
+      size * 0.05,
+      size * 0.05,
+      size * 0.9,
+      size * 0.82,
+      cornerRadius * 0.9,
+    )
     .stroke({ width: Math.max(3, size * 0.05), color: 0xe0f2fe, alpha: 0.85 });
 
   graphics
     .circle(size * 0.74, size * 0.24, size * 0.08)
     .fill({ color: 0xffffff, alpha: 0.24 });
 
-  if (cell.hp === 1) {
+  const damage = Math.max(0, cell.maxHp - cell.hp);
+
+  if (damage >= 1) {
     graphics
       .moveTo(size * 0.24, size * 0.22)
       .lineTo(size * 0.48, size * 0.5)
       .lineTo(size * 0.36, size * 0.72)
+      .stroke({ width: Math.max(2, size * 0.03), color: 0xf8fafc, alpha: 0.6 });
+  }
+
+  if (damage >= 2) {
+    graphics
       .moveTo(size * 0.52, size * 0.16)
       .lineTo(size * 0.62, size * 0.42)
       .lineTo(size * 0.76, size * 0.68)
-      .stroke({ width: Math.max(2, size * 0.03), color: 0xf8fafc, alpha: 0.75 });
+      .stroke({
+        width: Math.max(2, size * 0.03),
+        color: 0xf8fafc,
+        alpha: 0.85,
+      });
+  }
+
+  if (cell.maxHp >= 3) {
+    graphics
+      .roundRect(
+        size * 0.16,
+        size * 0.16,
+        size * 0.68,
+        size * 0.68,
+        cornerRadius * 0.7,
+      )
+      .stroke({
+        width: Math.max(2, size * 0.035),
+        color: 0xbae6fd,
+        alpha: 0.5,
+      });
   }
 };
 
-const drawEmpty = (graphics: GraphicsInstance, size: number, cornerRadius: number) => {
-  drawRoundedRect(graphics, size, cornerRadius, 0x0f172a, 0x1e293b, Math.max(1, size * 0.025), 0.92);
+const drawEmpty = (
+  graphics: GraphicsInstance,
+  size: number,
+  cornerRadius: number,
+) => {
+  drawRoundedRect(
+    graphics,
+    size,
+    cornerRadius,
+    0x0f172a,
+    0x1e293b,
+    Math.max(1, size * 0.025),
+    0.92,
+  );
   graphics
-    .roundRect(size * 0.16, size * 0.16, size * 0.68, size * 0.68, cornerRadius * 0.75)
+    .roundRect(
+      size * 0.16,
+      size * 0.16,
+      size * 0.68,
+      size * 0.68,
+      cornerRadius * 0.75,
+    )
     .stroke({ width: Math.max(1, size * 0.02), color: 0x334155, alpha: 0.45 });
 };
 
-const drawCellGraphic = (graphics: GraphicsInstance, cell: Cell, size: number, cornerRadius: number) => {
+const drawCellGraphic = (
+  graphics: GraphicsInstance,
+  cell: Cell,
+  size: number,
+  cornerRadius: number,
+) => {
   graphics.clear();
 
   if (cell.type === 'empty') {
@@ -187,9 +279,18 @@ const drawCellGraphic = (graphics: GraphicsInstance, cell: Cell, size: number, c
   drawTile(graphics, cell, size, cornerRadius);
 };
 
-const computeLayout = (width: number, height: number, rows: number, cols: number): LayoutMetrics => {
+const computeLayout = (
+  width: number,
+  height: number,
+  rows: number,
+  cols: number,
+): LayoutMetrics => {
   const inset = clamp(Math.min(width, height) * 0.06, 18, 34);
-  const gap = clamp(Math.min(width / Math.max(cols, 1), height / Math.max(rows, 1)) * 0.08, 6, 12);
+  const gap = clamp(
+    Math.min(width / Math.max(cols, 1), height / Math.max(rows, 1)) * 0.08,
+    6,
+    12,
+  );
   const availableWidth = Math.max(120, width - inset * 2);
   const availableHeight = Math.max(120, height - inset * 2);
   const cellSize = Math.floor(
@@ -270,7 +371,13 @@ export class PixiBoardRenderer {
     });
 
     host.appendChild(this.app.canvas);
-    this.stageRoot.addChild(this.backdrop, this.innerFrame, this.boardRoot, this.overlayRoot, this.statusText);
+    this.stageRoot.addChild(
+      this.backdrop,
+      this.innerFrame,
+      this.boardRoot,
+      this.overlayRoot,
+      this.statusText,
+    );
     this.app.stage.addChild(this.stageRoot);
     this.app.ticker.add(this.tick, this);
 
@@ -306,9 +413,16 @@ export class PixiBoardRenderer {
       return;
     }
 
-    const turnAnimationSpec = createTurnAnimationSpec(priorStableGrid, snapshot, this.motionProfile);
+    const turnAnimationSpec = createTurnAnimationSpec(
+      priorStableGrid,
+      snapshot,
+      this.motionProfile,
+    );
 
-    if (turnAnimationSpec && turnAnimationSpec.turnId !== this.activeTurnAnimation?.spec.turnId) {
+    if (
+      turnAnimationSpec &&
+      turnAnimationSpec.turnId !== this.activeTurnAnimation?.spec.turnId
+    ) {
       this.activeTurnAnimation = {
         spec: turnAnimationSpec,
         elapsedMs: 0,
@@ -321,7 +435,10 @@ export class PixiBoardRenderer {
 
     if (snapshot.interactionId !== this.handledInteractionId) {
       this.handledInteractionId = snapshot.interactionId;
-      const invalidFeedback = createInvalidTapFeedback(snapshot, this.motionProfile);
+      const invalidFeedback = createInvalidTapFeedback(
+        snapshot,
+        this.motionProfile,
+      );
       if (invalidFeedback) {
         this.invalidFeedback = {
           spec: invalidFeedback,
@@ -353,7 +470,8 @@ export class PixiBoardRenderer {
       needsRender = true;
 
       if (
-        this.activeTurnAnimation.elapsedMs >= this.activeTurnAnimation.spec.totalDurationMs &&
+        this.activeTurnAnimation.elapsedMs >=
+          this.activeTurnAnimation.spec.totalDurationMs &&
         !this.activeTurnAnimation.completionNotified
       ) {
         this.activeTurnAnimation.completionNotified = true;
@@ -363,10 +481,15 @@ export class PixiBoardRenderer {
     }
 
     if (this.invalidFeedback) {
-      this.invalidFeedback.elapsedMs = Math.min(this.invalidFeedback.spec.durationMs, this.invalidFeedback.elapsedMs + deltaMs);
+      this.invalidFeedback.elapsedMs = Math.min(
+        this.invalidFeedback.spec.durationMs,
+        this.invalidFeedback.elapsedMs + deltaMs,
+      );
       needsRender = true;
 
-      if (this.invalidFeedback.elapsedMs >= this.invalidFeedback.spec.durationMs) {
+      if (
+        this.invalidFeedback.elapsedMs >= this.invalidFeedback.spec.durationMs
+      ) {
         this.invalidFeedback = null;
       }
     }
@@ -377,7 +500,9 @@ export class PixiBoardRenderer {
   };
 
   private ensureCellViews(rows: number, cols: number) {
-    const matchesDimensions = this.cellViews.length === rows && this.cellViews.every((row) => row.length === cols);
+    const matchesDimensions =
+      this.cellViews.length === rows &&
+      this.cellViews.every((row) => row.length === cols);
 
     if (matchesDimensions) {
       return;
@@ -421,7 +546,12 @@ export class PixiBoardRenderer {
     }
 
     this.ensureCellViews(rows, cols);
-    this.layout = computeLayout(this.host.clientWidth, this.host.clientHeight, rows, cols);
+    this.layout = computeLayout(
+      this.host.clientWidth,
+      this.host.clientHeight,
+      rows,
+      cols,
+    );
     this.drawBackdrop();
 
     if (this.activeTurnAnimation) {
@@ -467,7 +597,12 @@ export class PixiBoardRenderer {
       rowViews.forEach((view, col) => {
         const cell = grid[row][col];
         this.positionCell(view, row, col, 0);
-        drawCellGraphic(view.base, cell, this.layout.cellSize, this.layout.cornerRadius);
+        drawCellGraphic(
+          view.base,
+          cell,
+          this.layout.cellSize,
+          this.layout.cornerRadius,
+        );
         view.base.alpha = 1;
         view.base.scale.set(1);
         view.overlay.clear();
@@ -482,13 +617,27 @@ export class PixiBoardRenderer {
 
   private drawAnimatedBoard(animation: ActiveTurnAnimation) {
     const { spec } = animation;
-    const clearProgress = clamp(animation.elapsedMs / spec.clearDurationMs, 0, 1);
-    const fallElapsedMs = Math.max(0, animation.elapsedMs - spec.clearDurationMs);
+    const clearProgress = clamp(
+      animation.elapsedMs / spec.clearDurationMs,
+      0,
+      1,
+    );
+    const fallElapsedMs = Math.max(
+      0,
+      animation.elapsedMs - spec.clearDurationMs,
+    );
     const fallProgress =
-      spec.fallDurationMs === 0 ? 1 : clamp(fallElapsedMs / spec.fallDurationMs, 0, 1);
-    const endElapsedMs = Math.max(0, animation.elapsedMs - spec.clearDurationMs - spec.fallDurationMs);
+      spec.fallDurationMs === 0
+        ? 1
+        : clamp(fallElapsedMs / spec.fallDurationMs, 0, 1);
+    const endElapsedMs = Math.max(
+      0,
+      animation.elapsedMs - spec.clearDurationMs - spec.fallDurationMs,
+    );
     const endProgress =
-      spec.endDurationMs === 0 ? 0 : clamp(endElapsedMs / spec.endDurationMs, 0, 1);
+      spec.endDurationMs === 0
+        ? 0
+        : clamp(endElapsedMs / spec.endDurationMs, 0, 1);
     const hiddenDestinations = createHiddenDestinationSet(spec.fallMoves);
     const movingSources = createMovingSourceSet(spec.fallMoves);
     const showFinalGrid = fallProgress >= 1;
@@ -499,9 +648,15 @@ export class PixiBoardRenderer {
     this.cellViews.forEach((rowViews, row) => {
       rowViews.forEach((view, col) => {
         const key = getPositionKey({ row, col });
-        const clearHit = spec.clearGroup.some((position) => position.row === row && position.col === col);
-        const crackedHit = spec.cracked.find((tile) => tile.row === row && tile.col === col);
-        const thawedHit = spec.thawed.some((position) => position.row === row && position.col === col);
+        const clearHit = spec.clearGroup.some(
+          (position) => position.row === row && position.col === col,
+        );
+        const crackedHit = spec.cracked.find(
+          (tile) => tile.row === row && tile.col === col,
+        );
+        const thawedHit = spec.thawed.some(
+          (position) => position.row === row && position.col === col,
+        );
         let cell: Cell;
 
         if (showFinalGrid) {
@@ -515,7 +670,12 @@ export class PixiBoardRenderer {
         }
 
         this.positionCell(view, row, col, 0);
-        drawCellGraphic(view.base, cell, this.layout.cellSize, this.layout.cornerRadius);
+        drawCellGraphic(
+          view.base,
+          cell,
+          this.layout.cellSize,
+          this.layout.cornerRadius,
+        );
         view.base.alpha = 1;
         view.base.scale.set(1);
         view.overlay.clear();
@@ -525,21 +685,38 @@ export class PixiBoardRenderer {
         view.container.rotation = 0;
 
         if (clearHit && clearProgress < 1) {
-          const sourceCell = getCellAt(this.stableGrid ?? spec.preGravityGrid, { row, col });
+          const sourceCell = getCellAt(this.stableGrid ?? spec.preGravityGrid, {
+            row,
+            col,
+          });
 
           if (sourceCell) {
             const fade = 1 - easeOutCubic(clearProgress);
-            drawCellGraphic(view.overlay, sourceCell, this.layout.cellSize, this.layout.cornerRadius);
+            drawCellGraphic(
+              view.overlay,
+              sourceCell,
+              this.layout.cellSize,
+              this.layout.cornerRadius,
+            );
             view.overlay.alpha = fade;
             view.overlay.scale.set(1 - clearProgress * 0.18);
-            view.overlay.position.set(this.layout.cellSize * clearProgress * 0.08, this.layout.cellSize * clearProgress * 0.08);
+            view.overlay.position.set(
+              this.layout.cellSize * clearProgress * 0.08,
+              this.layout.cellSize * clearProgress * 0.08,
+            );
           }
         }
 
         if ((crackedHit || thawedHit) && clearProgress < 1) {
           const shimmer = 0.45 + Math.sin(clearProgress * Math.PI) * 0.4;
           view.overlay
-            .roundRect(4, 4, this.layout.cellSize - 8, this.layout.cellSize - 8, this.layout.cornerRadius * 0.85)
+            .roundRect(
+              4,
+              4,
+              this.layout.cellSize - 8,
+              this.layout.cellSize - 8,
+              this.layout.cornerRadius * 0.85,
+            )
             .stroke({
               width: Math.max(3, this.layout.cellSize * 0.05),
               color: thawedHit ? 0x67e8f9 : 0xffffff,
@@ -565,8 +742,14 @@ export class PixiBoardRenderer {
         const sourcePosition = { row: move.fromRow, col: move.col };
         const destinationPosition = { row: move.toRow, col: move.col };
         const movingCell = getCellAt(spec.preGravityGrid, sourcePosition);
-        const sourcePoint = this.cellOrigin(sourcePosition.row, sourcePosition.col);
-        const destinationPoint = this.cellOrigin(destinationPosition.row, destinationPosition.col);
+        const sourcePoint = this.cellOrigin(
+          sourcePosition.row,
+          sourcePosition.col,
+        );
+        const destinationPoint = this.cellOrigin(
+          destinationPosition.row,
+          destinationPosition.col,
+        );
 
         if (!movingCell || !sourcePoint || !destinationPoint) {
           return;
@@ -575,9 +758,16 @@ export class PixiBoardRenderer {
         const tileGraphic = new Graphics();
         const rise = 1 - easeInOutCubic(fallProgress);
         const x = sourcePoint.x;
-        const y = sourcePoint.y + (destinationPoint.y - sourcePoint.y) * easeInOutCubic(fallProgress);
+        const y =
+          sourcePoint.y +
+          (destinationPoint.y - sourcePoint.y) * easeInOutCubic(fallProgress);
 
-        drawCellGraphic(tileGraphic, movingCell, this.layout.cellSize, this.layout.cornerRadius);
+        drawCellGraphic(
+          tileGraphic,
+          movingCell,
+          this.layout.cellSize,
+          this.layout.cornerRadius,
+        );
         tileGraphic.position.set(x, y - rise * 8);
         tileGraphic.alpha = 1;
         this.overlayRoot.addChild(tileGraphic);
@@ -608,36 +798,61 @@ export class PixiBoardRenderer {
     }
 
     if (this.activeTurnAnimation?.spec.outcome) {
-      this.statusText.text = this.activeTurnAnimation.spec.outcome === 'win' ? 'GOAL HIT' : 'BOARD LOCKED';
-      this.statusText.style.fill = this.activeTurnAnimation.spec.outcome === 'win' ? 0x86efac : 0xfda4af;
+      this.statusText.text =
+        this.activeTurnAnimation.spec.outcome === 'win'
+          ? 'GOAL HIT'
+          : 'BOARD LOCKED';
+      this.statusText.style.fill =
+        this.activeTurnAnimation.spec.outcome === 'win' ? 0x86efac : 0xfda4af;
       this.statusText.alpha = 0.88;
     } else if (this.invalidFeedback) {
+      const reason = this.invalidFeedback.spec.reason;
       this.statusText.text =
-        this.invalidFeedback.spec.reason === 'group-too-small'
-          ? 'Need 2+ connected tiles'
-          : this.invalidFeedback.spec.reason === 'not-a-normal-tile'
+        reason === 'group-too-small'
+          ? 'Group too small'
+          : reason === 'not-a-normal-tile'
             ? 'Frozen, stone, or empty'
-            : 'Tap ignored';
-      this.statusText.style.fill = tintForReason[this.invalidFeedback.spec.reason];
-      this.statusText.alpha = 0.92 - clamp(this.invalidFeedback.elapsedMs / this.invalidFeedback.spec.durationMs, 0, 1) * 0.3;
+            : reason === 'color-limit-exceeded'
+              ? 'Color pop limit'
+              : 'Tap ignored';
+      this.statusText.style.fill =
+        tintForReason[this.invalidFeedback.spec.reason];
+      this.statusText.alpha =
+        0.92 -
+        clamp(
+          this.invalidFeedback.elapsedMs / this.invalidFeedback.spec.durationMs,
+          0,
+          1,
+        ) *
+          0.3;
     } else {
       this.statusText.text = '';
       this.statusText.alpha = 0;
     }
 
-    this.statusText.position.set(this.host!.clientWidth / 2, Math.max(28, this.layout.boardY - 20));
+    this.statusText.position.set(
+      this.host!.clientWidth / 2,
+      Math.max(28, this.layout.boardY - 20),
+    );
   }
 
   private applyInvalidFeedback(feedback: InvalidFeedbackState) {
-    const targetView = this.cellViews[feedback.spec.position.row]?.[feedback.spec.position.col];
+    const targetView =
+      this.cellViews[feedback.spec.position.row]?.[feedback.spec.position.col];
 
     if (!targetView) {
       return;
     }
 
     const progress = clamp(feedback.elapsedMs / feedback.spec.durationMs, 0, 1);
-    const amplitude = Math.sin(progress * Math.PI * 5) * (1 - progress) * Math.max(4, this.layout.cellSize * 0.05);
-    const origin = this.cellOrigin(feedback.spec.position.row, feedback.spec.position.col);
+    const amplitude =
+      Math.sin(progress * Math.PI * 5) *
+      (1 - progress) *
+      Math.max(4, this.layout.cellSize * 0.05);
+    const origin = this.cellOrigin(
+      feedback.spec.position.row,
+      feedback.spec.position.col,
+    );
 
     if (!origin) {
       return;
@@ -646,7 +861,13 @@ export class PixiBoardRenderer {
     targetView.container.position.set(origin.x + amplitude, origin.y);
     targetView.overlay.clear();
     targetView.overlay
-      .roundRect(2, 2, this.layout.cellSize - 4, this.layout.cellSize - 4, this.layout.cornerRadius * 0.9)
+      .roundRect(
+        2,
+        2,
+        this.layout.cellSize - 4,
+        this.layout.cellSize - 4,
+        this.layout.cornerRadius * 0.9,
+      )
       .stroke({
         width: Math.max(3, this.layout.cellSize * 0.05),
         color: tintForReason[feedback.spec.reason],
@@ -654,7 +875,12 @@ export class PixiBoardRenderer {
       });
   }
 
-  private positionCell(view: CellView, row: number, col: number, offsetX: number) {
+  private positionCell(
+    view: CellView,
+    row: number,
+    col: number,
+    offsetX: number,
+  ) {
     const point = this.cellOrigin(row, col);
 
     if (!point) {

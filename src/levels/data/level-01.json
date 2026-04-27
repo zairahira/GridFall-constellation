@@ -1,0 +1,16 @@
+{
+  "id": "level-01",
+  "name": "First Steps",
+  "grid": {
+    "rows": 4,
+    "cols": 4,
+    "cells": [
+      ["r", "r", "b", "b"],
+      ["g", "g", "y", "y"],
+      ["b", "b", "r", "r"],
+      ["y", "y", "g", "g"]
+    ]
+  },
+  "goal": { "tiles": 8, "moves": 6 },
+  "stars": { "three": 2, "two": 1 }
+}

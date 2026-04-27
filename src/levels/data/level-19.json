@@ -1,0 +1,18 @@
+{
+  "id": "level-19",
+  "name": "Careful Sequencing",
+  "grid": {
+    "rows": 5,
+    "cols": 6,
+    "cells": [
+      ["r", "r", "r", "b", "b", "g"],
+      ["r", "g", "g", "b", "ffb", "g"],
+      ["p", "p", "g", "b", "b", "g"],
+      ["p", "p", "p", "y", "y", "y"],
+      ["r", "r", "y", "y", "g", "g"]
+    ]
+  },
+  "goal": { "colors": { "red": 4, "blue": 4 }, "moves": 12 },
+  "limits": { "popsByColor": { "green": 4 } },
+  "stars": { "three": 4, "two": 2 }
+}

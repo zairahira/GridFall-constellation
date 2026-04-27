@@ -1,0 +1,17 @@
+{
+  "id": "level-03",
+  "name": "All Together",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "r", "g", "g"],
+      ["r", "b", "b", "g", "g"],
+      ["b", "b", "y", "y", "y"],
+      ["p", "p", "p", "y", "y"],
+      ["p", "g", "g", "r", "r"]
+    ]
+  },
+  "goal": { "tiles": 12, "moves": 8 },
+  "stars": { "three": 3, "two": 1 }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "level-12",
+  "name": "Frozen Clusters",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "r", "b", "b"],
+      ["r", "g", "g", "g", "b"],
+      ["p", "p", "fg", "b", "b"],
+      ["p", "p", "b", "b", "y"],
+      ["g", "g", "g", "y", "y"]
+    ]
+  },
+  "goal": { "tiles": 14, "moves": 11 },
+  "rules": { "minGroupSize": 3 },
+  "stars": { "three": 3, "two": 1 }
+}

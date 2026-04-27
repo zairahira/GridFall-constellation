@@ -1,5 +1,5 @@
 {
-  "id": "tutorial-08",
+  "id": "level-08",
   "name": "Grand Challenge",
   "grid": {
     "rows": 5,
@@ -12,8 +12,6 @@
       ["g", "g", "y", "y", "b"]
     ]
   },
-  "goal": {
-    "tiles": 16,
-    "moves": 10
-  }
+  "goal": { "tiles": 16, "moves": 9 },
+  "stars": { "three": 3, "two": 1 }
 }

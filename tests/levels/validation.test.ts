@@ -2,16 +2,28 @@ import { starterLevels, normalizeLevelDefinition } from '../../src/levels';
 
 describe('level validation', () => {
   it('loads the starter levels catalog', () => {
-    expect(starterLevels).toHaveLength(8);
+    expect(starterLevels).toHaveLength(20);
     expect(starterLevels.map((level) => level.id)).toEqual([
-      'tutorial-01',
-      'tutorial-02',
-      'tutorial-03',
-      'tutorial-04',
-      'tutorial-05',
-      'tutorial-06',
-      'tutorial-07',
-      'tutorial-08',
+      'level-01',
+      'level-02',
+      'level-03',
+      'level-04',
+      'level-05',
+      'level-06',
+      'level-07',
+      'level-08',
+      'level-09',
+      'level-10',
+      'level-11',
+      'level-12',
+      'level-13',
+      'level-14',
+      'level-15',
+      'level-16',
+      'level-17',
+      'level-18',
+      'level-19',
+      'level-20',
     ]);
   });
 

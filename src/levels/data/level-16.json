@@ -1,0 +1,18 @@
+{
+  "id": "level-16",
+  "name": "Mixed Signals",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "b", "b", "g"],
+      ["r", "g", "g", "b", "g"],
+      ["g", "g", "y", "y", "y"],
+      ["p", "p", "y", "b", "b"],
+      ["p", "p", "p", "r", "r"]
+    ]
+  },
+  "goal": { "colors": { "blue": 4, "green": 4 }, "moves": 9 },
+  "limits": { "popsByColor": { "red": 3 } },
+  "stars": { "three": 3, "two": 1 }
+}

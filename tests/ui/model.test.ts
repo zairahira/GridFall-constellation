@@ -18,11 +18,15 @@ const createLevel = (id: string): LevelDefinition => ({
 const createState = (overrides: Partial<GameState>): GameState => ({
   grid: [],
   tilesCleared: 0,
+  colorsCleared: { blue: 0, green: 0, purple: 0, yellow: 0, red: 0 },
+  colorPopsRemaining: {},
   movesLeft: 0,
   goal: {
     tiles: 2,
     moves: 1,
   },
+  limits: {},
+  minGroupSize: 2,
   status: 'playing',
   endReason: null,
   levelId: 'a',

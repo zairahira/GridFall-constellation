@@ -1,0 +1,18 @@
+{
+  "id": "level-11",
+  "name": "Bigger Together",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "r", "b", "b"],
+      ["r", "g", "g", "g", "b"],
+      ["p", "p", "g", "y", "y"],
+      ["p", "p", "p", "y", "y"],
+      ["g", "g", "g", "y", "y"]
+    ]
+  },
+  "goal": { "tiles": 14, "moves": 9 },
+  "rules": { "minGroupSize": 3 },
+  "stars": { "three": 3, "two": 1 }
+}

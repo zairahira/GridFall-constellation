@@ -1,4 +1,4 @@
-import type { LevelDefinition } from '../engine';
+import type { CellCode, LevelDefinition } from '../engine';
 
 interface LevelDebugPanelProps {
   level: LevelDefinition;
@@ -17,9 +17,14 @@ const CELL_DISPLAY: Record<string, string> = {
   fb: '[B]',
   fy: '[Y]',
   fp: '[P]',
+  ffr: '[[R]]',
+  ffg: '[[G]]',
+  ffb: '[[B]]',
+  ffy: '[[Y]]',
+  ffp: '[[P]]',
 };
 
-const countsByCode = (cells: (string | null)[][]): Record<string, number> => {
+const countsByCode = (cells: CellCode[][]): Record<string, number> => {
   const counts: Record<string, number> = {};
   for (const code of cells.flat()) {
     const key = code ?? '';
@@ -48,8 +53,11 @@ export const LevelDebugPanel = ({ level }: LevelDebugPanelProps) => {
           {level.grid.cols}
         </span>
         <span>
-          <span className="stat-label">Goal</span> {level.goal.tiles}/
-          {clearable} tiles in {level.goal.moves} moves
+          <span className="stat-label">Goal</span>{' '}
+          {typeof level.goal.tiles === 'number'
+            ? `${level.goal.tiles}/${clearable}`
+            : `colors`}{' '}
+          in {level.goal.moves} moves
         </span>
       </div>
 
@@ -59,7 +67,8 @@ export const LevelDebugPanel = ({ level }: LevelDebugPanelProps) => {
             {row.map((code, c) => {
               const key = code ?? '';
               const label = CELL_DISPLAY[key] ?? key;
-              const isFrozen = key.startsWith('f') && key.length > 1;
+              const isFrozen =
+                key.startsWith('f') && key.length > 1 && key !== 's';
               const isStone = key === 's';
               const isEmpty = key === '';
               return (

@@ -3,7 +3,9 @@ import { type TapResolution } from '../../src/engine';
 import { createAudioCuePlan, shouldPlayRejectCue } from '../../src/audio';
 import { createMotionProfile } from '../../src/renderer';
 
-const createSnapshot = (lastResolution: TapResolution | null): GameControllerSnapshot => ({
+const createSnapshot = (
+  lastResolution: TapResolution | null,
+): GameControllerSnapshot => ({
   levels: [],
   currentLevel: {
     id: 'level-a',
@@ -21,11 +23,15 @@ const createSnapshot = (lastResolution: TapResolution | null): GameControllerSna
   gameState: {
     grid: [],
     tilesCleared: 0,
+    colorsCleared: { blue: 0, green: 0, purple: 0, yellow: 0, red: 0 },
+    colorPopsRemaining: {},
     movesLeft: 1,
     goal: {
       tiles: 2,
       moves: 1,
     },
+    limits: {},
+    minGroupSize: 2,
     status: 'playing',
     endReason: null,
     levelId: 'level-a',
@@ -69,7 +75,12 @@ describe('audio model', () => {
       createMotionProfile(false),
     );
 
-    expect(plan.map((item) => item.cue)).toEqual(['clear', 'crack', 'fall', 'win']);
+    expect(plan.map((item) => item.cue)).toEqual([
+      'clear',
+      'crack',
+      'fall',
+      'win',
+    ]);
     expect(plan[1].delayMs).toBeGreaterThan(plan[0].delayMs);
   });
 

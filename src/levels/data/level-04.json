@@ -1,0 +1,16 @@
+{
+  "id": "level-04",
+  "name": "Color Wave",
+  "grid": {
+    "rows": 4,
+    "cols": 6,
+    "cells": [
+      ["r", "r", "b", "b", "g", "g"],
+      ["r", "r", "b", "b", "g", "g"],
+      ["y", "y", "p", "p", "r", "r"],
+      ["g", "g", "y", "y", "b", "b"]
+    ]
+  },
+  "goal": { "tiles": 12, "moves": 8 },
+  "stars": { "three": 3, "two": 1 }
+}

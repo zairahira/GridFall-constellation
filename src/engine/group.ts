@@ -14,10 +14,14 @@ export const isInBounds = (grid: Grid, position: Position): boolean =>
   position.col >= 0 &&
   position.col < grid[0].length;
 
-export const getOrthogonalNeighbors = (grid: Grid, position: Position): Position[] =>
-  NEIGHBOR_STEPS.map((step) => ({ row: position.row + step.row, col: position.col + step.col })).filter((neighbor) =>
-    isInBounds(grid, neighbor),
-  );
+export const getOrthogonalNeighbors = (
+  grid: Grid,
+  position: Position,
+): Position[] =>
+  NEIGHBOR_STEPS.map((step) => ({
+    row: position.row + step.row,
+    col: position.col + step.col,
+  })).filter((neighbor) => isInBounds(grid, neighbor));
 
 export const getGroupAt = (grid: Grid, origin: Position): Position[] => {
   if (!isInBounds(grid, origin)) {
@@ -31,7 +35,9 @@ export const getGroupAt = (grid: Grid, origin: Position): Position[] => {
   }
 
   const queue: Position[] = [origin];
-  const visited = Array.from({ length: grid.length }, () => Array.from({ length: grid[0].length }, () => false));
+  const visited = Array.from({ length: grid.length }, () =>
+    Array.from({ length: grid[0].length }, () => false),
+  );
   const group: Position[] = [];
 
   visited[origin.row][origin.col] = true;
@@ -59,10 +65,10 @@ export const getGroupAt = (grid: Grid, origin: Position): Position[] => {
   return group;
 };
 
-export const hasLegalMove = (grid: Grid): boolean => {
+export const hasLegalMove = (grid: Grid, minGroupSize = 2): boolean => {
   for (let row = 0; row < grid.length; row += 1) {
     for (let col = 0; col < grid[row].length; col += 1) {
-      if (getGroupAt(grid, { row, col }).length >= 2) {
+      if (getGroupAt(grid, { row, col }).length >= minGroupSize) {
         return true;
       }
     }
@@ -70,4 +76,3 @@ export const hasLegalMove = (grid: Grid): boolean => {
 
   return false;
 };
-

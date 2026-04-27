@@ -1,0 +1,18 @@
+{
+  "id": "level-15",
+  "name": "Color Budget",
+  "grid": {
+    "rows": 5,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "g", "g", "b"],
+      ["r", "r", "g", "b", "b"],
+      ["g", "g", "y", "y", "b"],
+      ["p", "p", "y", "r", "r"],
+      ["p", "p", "p", "r", "r"]
+    ]
+  },
+  "goal": { "tiles": 12, "moves": 8 },
+  "limits": { "popsByColor": { "red": 4 } },
+  "stars": { "three": 3, "two": 1 }
+}

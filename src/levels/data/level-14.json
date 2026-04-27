@@ -1,0 +1,18 @@
+{
+  "id": "level-14",
+  "name": "Frozen Fortress",
+  "grid": {
+    "rows": 6,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "s", "g", "g"],
+      ["r", "r", "g", "g", "b"],
+      ["p", "s", "ffr", "b", "b"],
+      ["p", "p", "r", "r", "b"],
+      ["y", "y", "s", "p", "p"],
+      ["y", "y", "y", "g", "g"]
+    ]
+  },
+  "goal": { "tiles": 14, "moves": 12 },
+  "stars": { "three": 4, "two": 2 }
+}

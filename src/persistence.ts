@@ -12,6 +12,7 @@ export interface PersistedSettings {
 export interface PersistedProgress {
   completedLevelIds: string[];
   currentLevelId: string | null;
+  levelStars: Record<string, number>;
 }
 
 const tryParse = <T>(json: string | null, fallback: T): T => {
@@ -58,13 +59,22 @@ export const saveSettings = (settings: PersistedSettings): void => {
   write(SETTINGS_KEY, JSON.stringify(settings));
 };
 
-const PROGRESS_DEFAULTS: PersistedProgress = {
-  completedLevelIds: [],
-  currentLevelId: null,
-};
-
 export const loadProgress = (): PersistedProgress => {
   const raw = tryParse<Partial<PersistedProgress>>(read(PROGRESS_KEY), {});
+  const levelStars: Record<string, number> = {};
+  if (raw.levelStars && typeof raw.levelStars === 'object') {
+    for (const [key, value] of Object.entries(raw.levelStars)) {
+      if (
+        typeof key === 'string' &&
+        typeof value === 'number' &&
+        value >= 0 &&
+        value <= 3
+      ) {
+        levelStars[key] = Math.floor(value);
+      }
+    }
+  }
+
   return {
     completedLevelIds: Array.isArray(raw.completedLevelIds)
       ? raw.completedLevelIds.filter(
@@ -73,6 +83,7 @@ export const loadProgress = (): PersistedProgress => {
       : [],
     currentLevelId:
       typeof raw.currentLevelId === 'string' ? raw.currentLevelId : null,
+    levelStars,
   };
 };
 

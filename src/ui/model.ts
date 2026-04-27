@@ -11,7 +11,10 @@ export interface EndStateCopy {
   body: string;
 }
 
-export const getLevelProgress = (levels: LevelDefinition[], currentLevelId?: string): LevelProgress => {
+export const getLevelProgress = (
+  levels: LevelDefinition[],
+  currentLevelId?: string,
+): LevelProgress => {
   const currentIndex = Math.max(
     0,
     levels.findIndex((level) => level.id === currentLevelId),
@@ -36,12 +39,12 @@ export const getEndStateCopy = (gameState: GameState): EndStateCopy => {
   if (gameState.endReason === 'no-legal-moves') {
     return {
       title: 'No Legal Groups',
-      body: 'The board has no connected groups of 2 or more normal tiles left.',
+      body: 'The board has no connected groups of normal tiles large enough to clear.',
     };
   }
 
   return {
     title: 'Moves Spent',
-    body: 'You ran out of moves before reaching the tile goal.',
+    body: 'You ran out of moves before reaching the goal.',
   };
 };

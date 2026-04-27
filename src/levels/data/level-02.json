@@ -1,0 +1,16 @@
+{
+  "id": "level-02",
+  "name": "Growing Groups",
+  "grid": {
+    "rows": 4,
+    "cols": 5,
+    "cells": [
+      ["r", "r", "r", "g", "g"],
+      ["b", "b", "y", "y", "y"],
+      ["g", "g", "g", "b", "b"],
+      ["p", "p", "r", "r", "r"]
+    ]
+  },
+  "goal": { "tiles": 10, "moves": 7 },
+  "stars": { "three": 3, "two": 1 }
+}

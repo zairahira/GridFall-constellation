@@ -1,0 +1,19 @@
+{
+  "id": "level-20",
+  "name": "Final Reckoning",
+  "grid": {
+    "rows": 6,
+    "cols": 6,
+    "cells": [
+      ["r", "r", "r", "b", "b", "g"],
+      ["r", "g", "g", "b", "b", "g"],
+      ["p", "s", "ffr", "b", "g", "g"],
+      ["p", "p", "r", "r", "ffb", "y"],
+      ["y", "y", "s", "p", "p", "y"],
+      ["y", "y", "y", "g", "g", "p"]
+    ]
+  },
+  "goal": { "colors": { "red": 5, "blue": 4, "green": 4 }, "moves": 14 },
+  "limits": { "popsByColor": { "yellow": 4, "purple": 4 } },
+  "stars": { "three": 5, "two": 2 }
+}

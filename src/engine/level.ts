@@ -1,8 +1,27 @@
 import { createEmptyCell, createStoneCell, createTileCell } from './cells';
 import type { Cell, CellCode, Grid, LevelDefinition, TileColor } from './types';
 
-const NORMAL_TILE_CODES = new Set<NonNullable<CellCode>>(['b', 'g', 'p', 'y', 'r']);
-const FROZEN_TILE_CODES = new Set<NonNullable<CellCode>>(['fb', 'fg', 'fp', 'fy', 'fr']);
+const NORMAL_TILE_CODES = new Set<NonNullable<CellCode>>([
+  'b',
+  'g',
+  'p',
+  'y',
+  'r',
+]);
+const FROZEN_TILE_CODES = new Set<NonNullable<CellCode>>([
+  'fb',
+  'fg',
+  'fp',
+  'fy',
+  'fr',
+]);
+const TRIPLE_FROZEN_TILE_CODES = new Set<NonNullable<CellCode>>([
+  'ffb',
+  'ffg',
+  'ffp',
+  'ffy',
+  'ffr',
+]);
 
 const COLOR_BY_CODE: Record<string, TileColor> = {
   b: 'blue',
@@ -26,7 +45,11 @@ export const parseCellCode = (code: CellCode): Cell => {
   }
 
   if (FROZEN_TILE_CODES.has(code)) {
-    return createTileCell(COLOR_BY_CODE[code.slice(1)], true);
+    return createTileCell(COLOR_BY_CODE[code.slice(1)], true, 2);
+  }
+
+  if (TRIPLE_FROZEN_TILE_CODES.has(code)) {
+    return createTileCell(COLOR_BY_CODE[code.slice(2)], true, 3);
   }
 
   throw new Error(`Unsupported cell code: ${String(code)}`);
@@ -41,19 +64,21 @@ const validatePositiveInteger = (value: number, label: string): void => {
 export const createGridFromLevel = (level: LevelDefinition): Grid => {
   validatePositiveInteger(level.grid.rows, 'grid.rows');
   validatePositiveInteger(level.grid.cols, 'grid.cols');
-  validatePositiveInteger(level.goal.tiles, 'goal.tiles');
   validatePositiveInteger(level.goal.moves, 'goal.moves');
 
   if (level.grid.cells.length !== level.grid.rows) {
-    throw new Error(`Expected ${level.grid.rows} rows but received ${level.grid.cells.length}.`);
+    throw new Error(
+      `Expected ${level.grid.rows} rows but received ${level.grid.cells.length}.`,
+    );
   }
 
   return level.grid.cells.map((row, rowIndex) => {
     if (row.length !== level.grid.cols) {
-      throw new Error(`Row ${rowIndex} expected ${level.grid.cols} columns but received ${row.length}.`);
+      throw new Error(
+        `Row ${rowIndex} expected ${level.grid.cols} columns but received ${row.length}.`,
+      );
     }
 
     return row.map(parseCellCode);
   });
 };
-

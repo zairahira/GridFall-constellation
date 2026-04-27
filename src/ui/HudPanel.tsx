@@ -2,7 +2,12 @@ import type {
   GameControllerEvent,
   GameControllerSnapshot,
 } from '../controller';
-import type { LevelDefinition } from '../engine';
+import {
+  computeStarsEarned,
+  TILE_COLORS,
+  type LevelDefinition,
+  type TileColor,
+} from '../engine';
 
 interface HudPanelProps {
   snapshot: GameControllerSnapshot;
@@ -10,6 +15,7 @@ interface HudPanelProps {
   totalLevels: number;
   completedCount: number;
   completedLevelIds: Set<string>;
+  levelStars: Record<string, number>;
   nextLevel: LevelDefinition | null;
   resolutionLabel: string;
   eventLabel: string;
@@ -52,12 +58,16 @@ const getEventChips = (events: GameControllerEvent[]) => {
   });
 };
 
+const renderStars = (earned: number, total = 3): string =>
+  '★'.repeat(earned) + '☆'.repeat(Math.max(0, total - earned));
+
 export const HudPanel = ({
   snapshot,
   currentLevelNumber,
   totalLevels,
   completedCount,
   completedLevelIds,
+  levelStars,
   nextLevel,
   resolutionLabel,
   eventLabel,
@@ -65,18 +75,42 @@ export const HudPanel = ({
   onReset,
   onNextLevel,
 }: HudPanelProps) => {
-  const goalProgress = Math.min(
-    100,
-    (snapshot.gameState.tilesCleared / snapshot.gameState.goal.tiles) * 100,
-  );
+  const { gameState } = snapshot;
+  const { goal, colorsCleared, colorPopsRemaining, minGroupSize, stars } =
+    gameState;
+  const liveStars = stars ? computeStarsEarned(gameState.movesLeft, stars) : 0;
+
+  const tilesGoal = typeof goal.tiles === 'number' ? goal.tiles : null;
+  const tileProgress = tilesGoal
+    ? Math.min(100, (gameState.tilesCleared / tilesGoal) * 100)
+    : 0;
+
+  const colorGoals: { color: TileColor; required: number; cleared: number }[] =
+    goal.colors
+      ? (Object.entries(goal.colors) as [TileColor, number][])
+          .filter(([, n]) => typeof n === 'number')
+          .map(([color, required]) => ({
+            color,
+            required,
+            cleared: colorsCleared[color] ?? 0,
+          }))
+      : [];
+
+  const popLimits: { color: TileColor; remaining: number }[] =
+    TILE_COLORS.filter(
+      (color) => typeof colorPopsRemaining[color] === 'number',
+    ).map((color) => ({
+      color,
+      remaining: Math.max(0, colorPopsRemaining[color] as number),
+    }));
 
   return (
     <section className="panel hud-panel">
       <div className="hero-block">
         <div className="hero-row">
           <h1>Calm Collapse</h1>
-          <span className={getStatusTone(snapshot.gameState.status)}>
-            {getStatusLabel(snapshot.gameState.status)}
+          <span className={getStatusTone(gameState.status)}>
+            {getStatusLabel(gameState.status)}
           </span>
         </div>
       </div>
@@ -105,26 +139,73 @@ export const HudPanel = ({
       <div className="stats">
         <div className="stat-card">
           <span className="stat-label">Moves Left</span>
-          <strong>{snapshot.gameState.movesLeft}</strong>
+          <strong>{gameState.movesLeft}</strong>
         </div>
         <div className="stat-card">
-          <span className="stat-label">Goal</span>
+          <span className="stat-label">{tilesGoal ? 'Tiles' : 'Cleared'}</span>
           <strong>
-            {snapshot.gameState.tilesCleared} / {snapshot.gameState.goal.tiles}
+            {tilesGoal
+              ? `${gameState.tilesCleared} / ${tilesGoal}`
+              : gameState.tilesCleared}
           </strong>
         </div>
         <div className="stat-card">
-          <span className="stat-label">Turn Lock</span>
-          <strong>{snapshot.inputLocked ? 'Resolving' : 'Ready'}</strong>
+          <span className="stat-label">Stars</span>
+          <strong>{stars ? renderStars(liveStars) : '—'}</strong>
         </div>
       </div>
 
-      <div className="goal-track" aria-hidden="true">
-        <div
-          className="goal-track__fill"
-          style={{ width: `${goalProgress}%` }}
-        />
-      </div>
+      {tilesGoal ? (
+        <div className="goal-track" aria-hidden="true">
+          <div
+            className="goal-track__fill"
+            style={{ width: `${tileProgress}%` }}
+          />
+        </div>
+      ) : null}
+
+      {colorGoals.length > 0 ? (
+        <div className="feed-card">
+          <span className="stat-label">Color Goals</span>
+          <div className="event-chip-row">
+            {colorGoals.map(({ color, required, cleared }) => (
+              <span
+                key={color}
+                className={`event-chip event-chip--${color}${
+                  cleared >= required ? ' event-chip--done' : ''
+                }`}
+              >
+                {color}: {Math.min(cleared, required)} / {required}
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {popLimits.length > 0 ? (
+        <div className="feed-card">
+          <span className="stat-label">Pop Limits</span>
+          <div className="event-chip-row">
+            {popLimits.map(({ color, remaining }) => (
+              <span
+                key={color}
+                className={`event-chip event-chip--${color}${
+                  remaining === 0 ? ' event-chip--locked' : ''
+                }`}
+              >
+                {color}: {remaining} left
+              </span>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {minGroupSize > 2 ? (
+        <div className="feed-card">
+          <span className="stat-label">Rule</span>
+          <p>Groups of {minGroupSize}+ only</p>
+        </div>
+      ) : null}
 
       <label className="level-picker">
         <span className="stat-label">Jump to Level</span>
@@ -132,12 +213,17 @@ export const HudPanel = ({
           value={snapshot.currentLevel.id}
           onChange={(event) => onLevelChange(event.target.value)}
         >
-          {snapshot.levels.map((level) => (
-            <option key={level.id} value={level.id}>
-              {completedLevelIds.has(level.id ?? '') ? '✓ ' : ''}
-              {level.name ?? level.id}
-            </option>
-          ))}
+          {snapshot.levels.map((level) => {
+            const id = level.id ?? '';
+            const earned = levelStars[id] ?? 0;
+            return (
+              <option key={id} value={id}>
+                {completedLevelIds.has(id) ? '✓ ' : ''}
+                {level.name ?? id}
+                {earned > 0 ? ` (${renderStars(earned)})` : ''}
+              </option>
+            );
+          })}
         </select>
       </label>
 

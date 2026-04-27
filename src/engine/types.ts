@@ -1,5 +1,13 @@
 export type TileColor = 'blue' | 'green' | 'purple' | 'yellow' | 'red';
 
+export const TILE_COLORS: readonly TileColor[] = [
+  'blue',
+  'green',
+  'purple',
+  'yellow',
+  'red',
+] as const;
+
 export type CellCode =
   | ''
   | 's'
@@ -13,6 +21,11 @@ export type CellCode =
   | 'fp'
   | 'fy'
   | 'fr'
+  | 'ffb'
+  | 'ffg'
+  | 'ffp'
+  | 'ffy'
+  | 'ffr'
   | null
   | undefined;
 
@@ -34,14 +47,31 @@ export interface TileCell {
   color: TileColor;
   frozen: boolean;
   hp: number;
+  maxHp: number;
 }
 
 export type Cell = EmptyCell | StoneCell | TileCell;
 export type Grid = Cell[][];
 
+export type ColorCount = Partial<Record<TileColor, number>>;
+
 export interface Goal {
-  tiles: number;
   moves: number;
+  tiles?: number;
+  colors?: ColorCount;
+}
+
+export interface LevelLimits {
+  popsByColor?: ColorCount;
+}
+
+export interface LevelRules {
+  minGroupSize?: number;
+}
+
+export interface LevelStars {
+  three: number;
+  two: number;
 }
 
 export interface LevelGridDefinition {
@@ -55,16 +85,28 @@ export interface LevelDefinition {
   name?: string;
   grid: LevelGridDefinition;
   goal: Goal;
+  limits?: LevelLimits;
+  rules?: LevelRules;
+  stars?: LevelStars;
 }
 
 export type GameStatus = 'playing' | 'win' | 'lose';
-export type EndReason = 'goal-reached' | 'moves-exhausted' | 'no-legal-moves' | null;
+export type EndReason =
+  | 'goal-reached'
+  | 'moves-exhausted'
+  | 'no-legal-moves'
+  | null;
 
 export interface GameState {
   grid: Grid;
   tilesCleared: number;
+  colorsCleared: Record<TileColor, number>;
+  colorPopsRemaining: ColorCount;
   movesLeft: number;
   goal: Goal;
+  limits: LevelLimits;
+  minGroupSize: number;
+  stars?: LevelStars;
   status: GameStatus;
   endReason: EndReason;
   levelId?: string;
@@ -78,7 +120,12 @@ export interface GravityMove {
   distance: number;
 }
 
-export type RejectedTapReason = 'out-of-bounds' | 'not-a-normal-tile' | 'group-too-small' | 'game-over';
+export type RejectedTapReason =
+  | 'out-of-bounds'
+  | 'not-a-normal-tile'
+  | 'group-too-small'
+  | 'color-limit-exceeded'
+  | 'game-over';
 
 export interface CrackedTile {
   row: number;
@@ -95,4 +142,3 @@ export interface TapResolution {
   cracked: CrackedTile[];
   gravityMoves: GravityMove[];
 }
-
