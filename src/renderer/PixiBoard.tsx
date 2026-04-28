@@ -11,7 +11,12 @@ interface PixiBoardProps {
   motionProfile: MotionProfile;
 }
 
-export const PixiBoard = ({ snapshot, onCellTap, onTurnAnimationComplete, motionProfile }: PixiBoardProps) => {
+export const PixiBoard = ({
+  snapshot,
+  onCellTap,
+  onTurnAnimationComplete,
+  motionProfile,
+}: PixiBoardProps) => {
   const hostRef = useRef<HTMLDivElement | null>(null);
   const rendererRef = useRef<PixiBoardRenderer | null>(null);
   const handleCellTap = useEffectEvent((position: Position) => {

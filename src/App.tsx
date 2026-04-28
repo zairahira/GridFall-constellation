@@ -2,12 +2,7 @@ import { startTransition, useEffect, useMemo, useRef, useState } from 'react';
 import { trackEvent } from './analytics';
 import { useGameAudio } from './audio';
 import { createGameController, useGameController } from './controller';
-import {
-  computeStarsEarned,
-  TILE_COLORS,
-  type Goal,
-  type TileColor,
-} from './engine';
+import { computeStarsEarned, type Goal, type TileColor } from './engine';
 import { starterLevels } from './levels';
 import {
   loadProgress,
@@ -217,51 +212,120 @@ function App() {
     : 0;
   const hasPrevLevel = levelProgress.currentIndex > 0;
 
-  const colorGoals: { color: TileColor; required: number; cleared: number }[] =
-    goal.colors
-      ? (Object.entries(goal.colors) as [TileColor, number][])
-          .filter(([, n]) => typeof n === 'number')
-          .map(([color, required]) => ({
-            color,
-            required,
-            cleared: colorsCleared[color] ?? 0,
-          }))
-      : [];
+  type ColorChip = {
+    color: TileColor;
+    required: number;
+    cleared: number;
+    popsLeft: number | null;
+  };
 
-  const popLimits: { color: TileColor; remaining: number }[] =
-    TILE_COLORS.filter(
-      (color) => typeof colorPopsRemaining[color] === 'number',
-    ).map((color) => ({
-      color,
-      remaining: Math.max(0, colorPopsRemaining[color] as number),
-    }));
+  const colorChips: ColorChip[] = goal.colors
+    ? (Object.entries(goal.colors) as [TileColor, number][])
+        .filter(([, n]) => typeof n === 'number')
+        .map(([color, required]) => {
+          const cleared = colorsCleared[color] ?? 0;
+          const popLimit = colorPopsRemaining[color];
+          const shortfall = required - cleared;
+          const popsLeft =
+            typeof popLimit === 'number' && popLimit < shortfall
+              ? Math.max(0, popLimit)
+              : null;
+          return { color, required, cleared, popsLeft };
+        })
+    : [];
 
   const levelName =
     snapshot.currentLevel.name ?? snapshot.currentLevel.id ?? '';
   const currentLevelNumber = levelProgress.currentIndex + 1;
   const totalLevels = levelProgress.totalLevels;
+  const goalSummary = getGoalSummary(goal);
+
+  const chipNodes =
+    colorChips.length > 0
+      ? colorChips.map(({ color, required, cleared, popsLeft }) => {
+          const done = cleared >= required;
+          const blocked = !done && popsLeft === 0;
+          return (
+            <span
+              key={color}
+              className={`event-chip event-chip--${color}${
+                done ? ' event-chip--done' : ''
+              }${blocked ? ' event-chip--locked' : ''}`}
+            >
+              <span className="event-chip__label">{color}</span>
+              <span className="event-chip__value">
+                {Math.min(cleared, required)} / {required}
+              </span>
+              {!done && popsLeft !== null ? (
+                <span className="event-chip__meta">{popsLeft} left</span>
+              ) : null}
+            </span>
+          );
+        })
+      : null;
+
+  const ruleNode =
+    minGroupSize > 2 ? (
+      <span className="event-chip event-chip--rule">
+        groups {minGroupSize}+
+      </span>
+    ) : null;
+
+  const progressNode = tilesGoal ? (
+    <div className="goal-track" aria-hidden="true">
+      <div className="goal-track__fill" style={{ width: `${tileProgress}%` }} />
+    </div>
+  ) : null;
+
+  const showGoalText = !chipNodes && Boolean(tilesGoal);
+
+  const navButtons = (
+    <>
+      <button
+        className="action-button action-button--nav"
+        disabled={!hasPrevLevel}
+        onClick={handlePrevLevel}
+        type="button"
+        aria-label="Previous level"
+      >
+        ←
+      </button>
+      <button
+        className="action-button action-button--secondary"
+        onClick={handleReset}
+        type="button"
+      >
+        Restart
+      </button>
+      <button
+        className="action-button action-button--nav"
+        disabled={!levelProgress.nextLevel}
+        onClick={handleNextLevel}
+        type="button"
+        aria-label="Next level"
+      >
+        →
+      </button>
+    </>
+  );
 
   return (
     <main className="app-shell app-shell--game">
       <section className="panel board-panel">
-        <div className="game-info-bar">
-          <div className="game-info-bar__level">
-            <span className="stat-label">
-              Level {currentLevelNumber} / {totalLevels}
+        <div className="top-bar" aria-hidden="true">
+          <div className="top-bar__left">
+            <span className="top-bar__level">
+              {currentLevelNumber}/{totalLevels}
             </span>
-            <strong>{levelName}</strong>
+            <strong className="top-bar__name">{levelName}</strong>
           </div>
-          <div className="game-info-bar__goal">
-            <span className="stat-label">Goal</span>
-            <p>{getGoalSummary(goal)}</p>
-          </div>
-          <div className="game-info-bar__moves">
-            <span className="stat-label">Moves Left</span>
+          <div className="top-bar__moves">
+            <span className="stat-label">Moves</span>
             <strong className="moves-display">{movesLeft}</strong>
           </div>
         </div>
 
-        <div className="board-stage-wrap">
+        <div className="board-region">
           <PixiBoard
             snapshot={snapshot}
             onCellTap={({ row, col }) => controller.tapCell({ row, col })}
@@ -282,77 +346,47 @@ function App() {
           />
         </div>
 
-        {tilesGoal ? (
-          <div className="goal-track" aria-hidden="true">
-            <div
-              className="goal-track__fill"
-              style={{ width: `${tileProgress}%` }}
-            />
+        <aside className="side-region">
+          <div className="side-block side-level">
+            <span className="stat-label">
+              Level {currentLevelNumber} / {totalLevels}
+            </span>
+            <strong className="side-level__name">{levelName}</strong>
           </div>
-        ) : null}
 
-        {colorGoals.length > 0 ? (
-          <div className="game-chips">
-            {colorGoals.map(({ color, required, cleared }) => (
-              <span
-                key={color}
-                className={`event-chip event-chip--${color}${
-                  cleared >= required ? ' event-chip--done' : ''
-                }`}
-              >
-                {color}: {Math.min(cleared, required)} / {required}
-              </span>
-            ))}
+          <div className="side-block side-moves">
+            <span className="stat-label">Moves Left</span>
+            <strong className="moves-display">{movesLeft}</strong>
           </div>
-        ) : null}
 
-        {popLimits.length > 0 ? (
-          <div className="game-chips">
-            {popLimits.map(({ color, remaining }) => (
-              <span
-                key={color}
-                className={`event-chip event-chip--${color}${
-                  remaining === 0 ? ' event-chip--locked' : ''
-                }`}
-              >
-                {color}: {remaining} left
-              </span>
-            ))}
+          <div className="side-block side-goal">
+            <span className="stat-label">Goal</span>
+            {showGoalText ? (
+              <p className="side-goal__text">{goalSummary}</p>
+            ) : null}
+            {progressNode}
+            {chipNodes || ruleNode ? (
+              <div className="chip-row">
+                {chipNodes}
+                {ruleNode}
+              </div>
+            ) : null}
           </div>
-        ) : null}
 
-        {minGroupSize > 2 ? (
-          <p className="game-rule">Groups of {minGroupSize}+ only</p>
-        ) : null}
-
-        <div className="game-footer">
-          <div className="action-row">
-            <button
-              className="action-button action-button--nav"
-              disabled={!hasPrevLevel}
-              onClick={handlePrevLevel}
-              type="button"
-              aria-label="Previous level"
-            >
-              ←
-            </button>
-            <button
-              className="action-button action-button--secondary"
-              onClick={handleReset}
-              type="button"
-            >
-              Restart
-            </button>
-            <button
-              className="action-button action-button--nav"
-              disabled={!levelProgress.nextLevel}
-              onClick={handleNextLevel}
-              type="button"
-              aria-label="Next level"
-            >
-              →
-            </button>
+          <div className="side-block side-actions">
+            <div className="action-row">{navButtons}</div>
           </div>
+        </aside>
+
+        <div className="mobile-footer">
+          {progressNode}
+          {chipNodes || ruleNode ? (
+            <div className="chip-row">
+              {chipNodes}
+              {ruleNode}
+            </div>
+          ) : null}
+          <div className="action-row">{navButtons}</div>
         </div>
       </section>
     </main>

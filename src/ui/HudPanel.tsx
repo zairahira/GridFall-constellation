@@ -101,7 +101,7 @@ export const HudPanel = ({
     <section className="panel hud-panel">
       <div className="hero-block">
         <div className="hero-row">
-          <h1>Calm Collapse</h1>
+          <h1>Grid Fall</h1>
           <span className={getStatusTone(gameState.status)}>
             {getStatusLabel(gameState.status)}
           </span>

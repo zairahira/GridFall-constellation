@@ -1,4 +1,4 @@
-# calm collapse — Generic Implementation Logic (no language-specific code)
+# Grid Fall — Generic Implementation Logic (no language-specific code)
 
 This document describes a generic, language-agnostic implementation approach for the game: data shapes, processing order, and algorithms. It is intended as an implementation blueprint, not a concrete code drop.
 

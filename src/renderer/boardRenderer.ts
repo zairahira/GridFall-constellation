@@ -28,7 +28,7 @@ import {
 import type { MotionProfile } from './motion';
 
 const TILE_COLORS = {
-  blue: 0x38bdf8,
+  blue: 0x3b82f6,
   green: 0x4ade80,
   purple: 0xc084fc,
   yellow: 0xfde047,
@@ -38,7 +38,7 @@ const TILE_COLORS = {
 } as const;
 
 const TILE_SHADOWS = {
-  blue: 0x1d4ed8,
+  blue: 0x1e3a8a,
   green: 0x15803d,
   purple: 0x7c3aed,
   yellow: 0xca8a04,

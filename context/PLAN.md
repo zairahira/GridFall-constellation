@@ -1,4 +1,4 @@
-# Calm Collapse — Phase-wise Implementation Plan
+# Grid Fall — Phase-wise Implementation Plan
 
 ## Phase 0 — Project Setup
 
