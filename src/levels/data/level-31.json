@@ -1,0 +1,19 @@
+{
+  "id": "level-31",
+  "name": "Deep Ice Field",
+  "grid": {
+    "rows": 7,
+    "cols": 7,
+    "cells": [
+      ["r", "r", "b", "b", "g", "g", "o"],
+      ["r", "ffo", "b", "ffr", "g", "o", "o"],
+      ["p", "o", "o", "r", "r", "s", "g"],
+      ["p", "p", "s", "ffo", "r", "b", "b"],
+      ["y", "p", "r", "r", "ffr", "b", "g"],
+      ["y", "y", "o", "o", "b", "b", "g"],
+      ["g", "g", "g", "r", "r", "o", "o"]
+    ]
+  },
+  "goal": { "tiles": 28, "moves": 16 },
+  "stars": { "three": 7, "two": 3 }
+}

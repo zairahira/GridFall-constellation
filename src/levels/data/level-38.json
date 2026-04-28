@@ -1,0 +1,24 @@
+{
+  "id": "level-38",
+  "name": "Master Test",
+  "grid": {
+    "rows": 8,
+    "cols": 8,
+    "cells": [
+      ["o", "o", "o", "c", "c", "r", "r", "b"],
+      ["g", "ffo", "o", "ffc", "c", "ffr", "r", "b"],
+      ["g", "g", "o", "c", "c", "r", "b", "b"],
+      ["b", "g", "ffo", "c", "ffc", "r", "ffb", "g"],
+      ["b", "b", "b", "o", "o", "c", "g", "g"],
+      ["r", "r", "b", "o", "ffc", "g", "g", "c"],
+      ["r", "r", "r", "o", "o", "o", "c", "c"],
+      ["g", "g", "r", "r", "b", "b", "o", "c"]
+    ]
+  },
+  "goal": {
+    "colors": { "orange": 5, "cyan": 5, "red": 4, "green": 4, "blue": 4 },
+    "moves": 20
+  },
+  "rules": { "minGroupSize": 3 },
+  "stars": { "three": 9, "two": 4 }
+}

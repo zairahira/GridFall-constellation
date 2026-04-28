@@ -1,0 +1,20 @@
+{
+  "id": "level-39",
+  "name": "Extreme Patience",
+  "grid": {
+    "rows": 8,
+    "cols": 8,
+    "cells": [
+      ["r", "r", "b", "b", "g", "g", "o", "o"],
+      ["r", "r", "b", "b", "g", "g", "o", "o"],
+      ["c", "c", "p", "p", "y", "y", "r", "r"],
+      ["c", "c", "p", "p", "y", "y", "b", "b"],
+      ["o", "o", "g", "g", "r", "r", "c", "c"],
+      ["o", "o", "g", "g", "r", "r", "p", "p"],
+      ["b", "b", "y", "y", "c", "c", "g", "g"],
+      ["b", "b", "y", "y", "c", "c", "o", "o"]
+    ]
+  },
+  "goal": { "tiles": 40, "moves": 22 },
+  "stars": { "three": 10, "two": 5 }
+}

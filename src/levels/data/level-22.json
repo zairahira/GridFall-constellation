@@ -1,0 +1,18 @@
+{
+  "id": "level-22",
+  "name": "Rainbow Board",
+  "grid": {
+    "rows": 6,
+    "cols": 6,
+    "cells": [
+      ["b", "b", "g", "g", "r", "r"],
+      ["p", "b", "g", "y", "r", "o"],
+      ["p", "p", "y", "y", "o", "o"],
+      ["c", "c", "r", "r", "g", "g"],
+      ["c", "b", "r", "p", "g", "y"],
+      ["b", "b", "o", "o", "c", "c"]
+    ]
+  },
+  "goal": { "tiles": 22, "moves": 10 },
+  "stars": { "three": 4, "two": 2 }
+}

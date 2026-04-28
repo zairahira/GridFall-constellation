@@ -1,0 +1,26 @@
+{
+  "id": "level-40",
+  "name": "The Final",
+  "grid": {
+    "rows": 9,
+    "cols": 8,
+    "cells": [
+      ["o", "o", "o", "c", "c", "r", "r", "b"],
+      ["o", "s", "ffo", "c", "ffc", "r", "s", "b"],
+      ["g", "o", "o", "c", "c", "r", "b", "b"],
+      ["g", "g", "s", "ffo", "ffc", "s", "b", "ffb"],
+      ["b", "g", "g", "o", "o", "c", "g", "g"],
+      ["b", "b", "r", "r", "ffr", "c", "c", "g"],
+      ["r", "r", "r", "o", "o", "c", "c", "c"],
+      ["g", "g", "ffg", "r", "r", "b", "b", "o"],
+      ["g", "g", "g", "ffr", "ffo", "b", "o", "o"]
+    ]
+  },
+  "goal": {
+    "colors": { "orange": 6, "cyan": 6, "red": 5, "green": 5, "blue": 5 },
+    "moves": 24
+  },
+  "rules": { "minGroupSize": 3 },
+  "limits": { "popsByColor": { "red": 5, "blue": 5, "green": 5 } },
+  "stars": { "three": 11, "two": 5 }
+}

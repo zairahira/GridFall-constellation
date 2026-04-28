@@ -1,0 +1,24 @@
+{
+  "id": "level-37",
+  "name": "The Gauntlet",
+  "grid": {
+    "rows": 8,
+    "cols": 7,
+    "cells": [
+      ["o", "o", "c", "c", "g", "g", "r"],
+      ["o", "fr", "c", "fc", "g", "r", "r"],
+      ["b", "o", "o", "c", "c", "r", "g"],
+      ["b", "b", "fr", "o", "fc", "g", "g"],
+      ["r", "b", "o", "o", "c", "c", "b"],
+      ["r", "r", "b", "b", "g", "o", "o"],
+      ["c", "c", "r", "r", "b", "g", "g"],
+      ["g", "g", "o", "o", "r", "c", "c"]
+    ]
+  },
+  "goal": {
+    "colors": { "orange": 5, "cyan": 5, "green": 4, "red": 4, "blue": 4 },
+    "moves": 18
+  },
+  "limits": { "popsByColor": { "red": 5, "blue": 4 } },
+  "stars": { "three": 8, "two": 4 }
+}

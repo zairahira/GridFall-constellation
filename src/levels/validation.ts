@@ -17,6 +17,8 @@ const CODE_TO_COLOR: Record<string, TileColor> = {
   p: 'purple',
   y: 'yellow',
   r: 'red',
+  o: 'orange',
+  c: 'cyan',
 };
 
 const VALID_JSON_CELL_CODES = new Set<CellCode>([
@@ -27,16 +29,22 @@ const VALID_JSON_CELL_CODES = new Set<CellCode>([
   'p',
   'y',
   'r',
+  'o',
+  'c',
   'fb',
   'fg',
   'fp',
   'fy',
   'fr',
+  'fo',
+  'fc',
   'ffb',
   'ffg',
   'ffp',
   'ffy',
   'ffr',
+  'ffo',
+  'ffc',
   null,
 ]);
 
@@ -121,6 +129,8 @@ const countCellsByColor = (
     purple: 0,
     yellow: 0,
     red: 0,
+    orange: 0,
+    cyan: 0,
   };
 
   for (const code of level.grid.cells.flat()) {

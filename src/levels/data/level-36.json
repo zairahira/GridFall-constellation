@@ -1,0 +1,22 @@
+{
+  "id": "level-36",
+  "name": "No Waste",
+  "grid": {
+    "rows": 8,
+    "cols": 7,
+    "cells": [
+      ["o", "o", "o", "c", "c", "c", "b"],
+      ["c", "c", "o", "o", "c", "o", "b"],
+      ["c", "c", "c", "o", "o", "o", "r"],
+      ["o", "o", "o", "c", "c", "r", "r"],
+      ["o", "c", "c", "c", "o", "r", "g"],
+      ["c", "o", "o", "o", "c", "g", "g"],
+      ["g", "g", "c", "c", "o", "r", "r"],
+      ["r", "r", "o", "o", "c", "g", "g"]
+    ]
+  },
+  "goal": { "colors": { "orange": 6, "cyan": 6 }, "moves": 16 },
+  "rules": { "minGroupSize": 3 },
+  "limits": { "popsByColor": { "orange": 5, "cyan": 5 } },
+  "stars": { "three": 7, "two": 3 }
+}

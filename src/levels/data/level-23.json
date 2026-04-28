@@ -1,0 +1,18 @@
+{
+  "id": "level-23",
+  "name": "Chromatic Freeze",
+  "grid": {
+    "rows": 6,
+    "cols": 6,
+    "cells": [
+      ["o", "o", "g", "g", "b", "b"],
+      ["o", "fc", "fc", "g", "b", "r"],
+      ["r", "r", "c", "c", "p", "p"],
+      ["y", "r", "fc", "c", "p", "b"],
+      ["y", "y", "o", "o", "c", "c"],
+      ["g", "g", "r", "r", "y", "y"]
+    ]
+  },
+  "goal": { "tiles": 20, "moves": 11 },
+  "stars": { "three": 4, "two": 2 }
+}

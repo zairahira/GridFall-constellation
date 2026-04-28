@@ -1,4 +1,11 @@
-export type TileColor = 'blue' | 'green' | 'purple' | 'yellow' | 'red';
+export type TileColor =
+  | 'blue'
+  | 'green'
+  | 'purple'
+  | 'yellow'
+  | 'red'
+  | 'orange'
+  | 'cyan';
 
 export const TILE_COLORS: readonly TileColor[] = [
   'blue',
@@ -6,6 +13,8 @@ export const TILE_COLORS: readonly TileColor[] = [
   'purple',
   'yellow',
   'red',
+  'orange',
+  'cyan',
 ] as const;
 
 export type CellCode =
@@ -16,16 +25,22 @@ export type CellCode =
   | 'p'
   | 'y'
   | 'r'
+  | 'o'
+  | 'c'
   | 'fb'
   | 'fg'
   | 'fp'
   | 'fy'
   | 'fr'
+  | 'fo'
+  | 'fc'
   | 'ffb'
   | 'ffg'
   | 'ffp'
   | 'ffy'
   | 'ffr'
+  | 'ffo'
+  | 'ffc'
   | null
   | undefined;
 

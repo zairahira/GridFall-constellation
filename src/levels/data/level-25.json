@@ -1,0 +1,18 @@
+{
+  "id": "level-25",
+  "name": "Spectrum",
+  "grid": {
+    "rows": 6,
+    "cols": 7,
+    "cells": [
+      ["o", "o", "c", "c", "b", "b", "g"],
+      ["o", "o", "c", "c", "r", "g", "g"],
+      ["o", "g", "r", "r", "p", "p", "c"],
+      ["c", "c", "r", "y", "y", "p", "o"],
+      ["b", "b", "o", "o", "c", "c", "y"],
+      ["r", "r", "g", "g", "o", "c", "y"]
+    ]
+  },
+  "goal": { "colors": { "orange": 5, "cyan": 5 }, "moves": 12 },
+  "stars": { "three": 5, "two": 2 }
+}

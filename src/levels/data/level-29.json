@@ -1,0 +1,20 @@
+{
+  "id": "level-29",
+  "name": "Big Bang",
+  "grid": {
+    "rows": 7,
+    "cols": 7,
+    "cells": [
+      ["b", "b", "b", "b", "g", "g", "g"],
+      ["r", "r", "b", "g", "g", "o", "o"],
+      ["r", "r", "r", "r", "o", "o", "c"],
+      ["p", "p", "p", "p", "c", "c", "c"],
+      ["y", "y", "p", "c", "c", "r", "r"],
+      ["y", "y", "y", "y", "o", "o", "r"],
+      ["g", "g", "g", "y", "o", "b", "b"]
+    ]
+  },
+  "goal": { "tiles": 26, "moves": 14 },
+  "rules": { "minGroupSize": 4 },
+  "stars": { "three": 6, "two": 3 }
+}

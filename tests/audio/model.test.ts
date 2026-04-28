@@ -23,7 +23,15 @@ const createSnapshot = (
   gameState: {
     grid: [],
     tilesCleared: 0,
-    colorsCleared: { blue: 0, green: 0, purple: 0, yellow: 0, red: 0 },
+    colorsCleared: {
+      blue: 0,
+      green: 0,
+      purple: 0,
+      yellow: 0,
+      red: 0,
+      orange: 0,
+      cyan: 0,
+    },
     colorPopsRemaining: {},
     movesLeft: 1,
     goal: {

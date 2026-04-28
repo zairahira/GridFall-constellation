@@ -1,0 +1,21 @@
+{
+  "id": "level-35",
+  "name": "Strict Budget",
+  "grid": {
+    "rows": 8,
+    "cols": 7,
+    "cells": [
+      ["o", "o", "c", "c", "g", "g", "b"],
+      ["o", "o", "c", "c", "g", "b", "b"],
+      ["o", "p", "c", "g", "g", "b", "r"],
+      ["p", "p", "o", "o", "c", "c", "r"],
+      ["p", "p", "g", "o", "c", "r", "r"],
+      ["y", "p", "g", "g", "o", "o", "c"],
+      ["y", "y", "r", "r", "g", "c", "c"],
+      ["b", "b", "r", "r", "o", "g", "g"]
+    ]
+  },
+  "goal": { "colors": { "orange": 5, "cyan": 5, "green": 4 }, "moves": 16 },
+  "limits": { "popsByColor": { "orange": 5, "cyan": 5, "purple": 4 } },
+  "stars": { "three": 7, "two": 3 }
+}

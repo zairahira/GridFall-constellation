@@ -1,0 +1,20 @@
+{
+  "id": "level-30",
+  "name": "Cluster Wars",
+  "grid": {
+    "rows": 7,
+    "cols": 8,
+    "cells": [
+      ["o", "o", "o", "o", "c", "c", "c", "c"],
+      ["r", "r", "o", "c", "c", "r", "r", "r"],
+      ["r", "r", "r", "r", "o", "o", "c", "c"],
+      ["c", "c", "c", "c", "r", "r", "o", "o"],
+      ["o", "o", "r", "r", "r", "r", "c", "c"],
+      ["c", "c", "c", "o", "o", "o", "r", "r"],
+      ["r", "r", "o", "o", "c", "c", "o", "r"]
+    ]
+  },
+  "goal": { "colors": { "orange": 5, "cyan": 5, "red": 5 }, "moves": 16 },
+  "rules": { "minGroupSize": 4 },
+  "stars": { "three": 7, "two": 3 }
+}

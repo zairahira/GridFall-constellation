@@ -1,0 +1,18 @@
+{
+  "id": "level-21",
+  "name": "New Colors",
+  "grid": {
+    "rows": 6,
+    "cols": 6,
+    "cells": [
+      ["o", "o", "c", "c", "b", "b"],
+      ["o", "g", "c", "r", "b", "y"],
+      ["g", "g", "r", "r", "y", "y"],
+      ["p", "g", "o", "o", "c", "c"],
+      ["p", "p", "o", "r", "c", "b"],
+      ["y", "y", "g", "g", "r", "b"]
+    ]
+  },
+  "goal": { "tiles": 20, "moves": 10 },
+  "stars": { "three": 3, "two": 1 }
+}

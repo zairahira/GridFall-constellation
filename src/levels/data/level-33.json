@@ -1,0 +1,21 @@
+{
+  "id": "level-33",
+  "name": "Permafrost",
+  "grid": {
+    "rows": 8,
+    "cols": 7,
+    "cells": [
+      ["r", "r", "r", "b", "b", "g", "g"],
+      ["o", "ffr", "r", "ffb", "b", "ffg", "g"],
+      ["o", "o", "r", "b", "b", "g", "p"],
+      ["c", "o", "ffr", "b", "ffb", "g", "p"],
+      ["c", "c", "o", "o", "b", "p", "p"],
+      ["y", "c", "ffo", "o", "ffp", "p", "r"],
+      ["y", "y", "y", "c", "c", "r", "r"],
+      ["g", "g", "o", "o", "r", "r", "y"]
+    ]
+  },
+  "goal": { "tiles": 30, "moves": 18 },
+  "rules": { "minGroupSize": 3 },
+  "stars": { "three": 8, "two": 4 }
+}

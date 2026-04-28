@@ -33,6 +33,8 @@ const TILE_COLORS = {
   purple: 0xc084fc,
   yellow: 0xfde047,
   red: 0xf87171,
+  orange: 0xfb923c,
+  cyan: 0x22d3ee,
 } as const;
 
 const TILE_SHADOWS = {
@@ -41,6 +43,8 @@ const TILE_SHADOWS = {
   purple: 0x7c3aed,
   yellow: 0xca8a04,
   red: 0xdc2626,
+  orange: 0xc2410c,
+  cyan: 0x0e7490,
 } as const;
 
 interface BoardRendererOptions {

@@ -1,0 +1,20 @@
+{
+  "id": "level-32",
+  "name": "Glacier",
+  "grid": {
+    "rows": 8,
+    "cols": 7,
+    "cells": [
+      ["c", "c", "g", "g", "b", "b", "r"],
+      ["c", "ffc", "g", "ffg", "b", "r", "r"],
+      ["o", "c", "c", "g", "g", "r", "p"],
+      ["o", "o", "ffc", "g", "ffg", "p", "p"],
+      ["y", "o", "c", "c", "g", "p", "b"],
+      ["y", "y", "r", "r", "c", "c", "g"],
+      ["g", "g", "g", "o", "o", "c", "c"],
+      ["b", "b", "r", "r", "g", "g", "o"]
+    ]
+  },
+  "goal": { "colors": { "cyan": 5, "green": 6 }, "moves": 17 },
+  "stars": { "three": 7, "two": 3 }
+}

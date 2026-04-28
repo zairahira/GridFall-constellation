@@ -1,0 +1,18 @@
+{
+  "id": "level-24",
+  "name": "Cold Stones",
+  "grid": {
+    "rows": 6,
+    "cols": 7,
+    "cells": [
+      ["o", "o", "b", "b", "g", "g", "r"],
+      ["o", "s", "fo", "b", "g", "s", "r"],
+      ["r", "r", "fo", "c", "c", "p", "p"],
+      ["y", "r", "s", "c", "fo", "p", "b"],
+      ["y", "y", "o", "o", "c", "c", "b"],
+      ["g", "g", "r", "r", "y", "y", "b"]
+    ]
+  },
+  "goal": { "tiles": 22, "moves": 11 },
+  "stars": { "three": 4, "two": 2 }
+}

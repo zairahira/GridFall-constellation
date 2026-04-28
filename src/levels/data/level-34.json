@@ -1,0 +1,21 @@
+{
+  "id": "level-34",
+  "name": "Rationed Red",
+  "grid": {
+    "rows": 8,
+    "cols": 6,
+    "cells": [
+      ["r", "r", "b", "b", "g", "g"],
+      ["r", "r", "b", "b", "r", "b"],
+      ["r", "r", "b", "g", "g", "b"],
+      ["y", "y", "r", "r", "b", "b"],
+      ["y", "y", "r", "b", "b", "g"],
+      ["y", "r", "r", "b", "g", "g"],
+      ["p", "p", "y", "y", "r", "b"],
+      ["p", "p", "g", "g", "r", "r"]
+    ]
+  },
+  "goal": { "colors": { "red": 6, "blue": 6 }, "moves": 14 },
+  "limits": { "popsByColor": { "red": 5, "yellow": 5 } },
+  "stars": { "three": 6, "two": 3 }
+}

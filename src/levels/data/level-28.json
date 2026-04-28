@@ -1,0 +1,20 @@
+{
+  "id": "level-28",
+  "name": "Size 3 Up",
+  "grid": {
+    "rows": 7,
+    "cols": 6,
+    "cells": [
+      ["r", "r", "r", "b", "b", "b"],
+      ["g", "g", "r", "b", "g", "g"],
+      ["r", "r", "r", "g", "g", "b"],
+      ["b", "g", "g", "g", "r", "r"],
+      ["b", "b", "b", "r", "r", "g"],
+      ["g", "g", "g", "b", "b", "r"],
+      ["r", "r", "r", "g", "b", "b"]
+    ]
+  },
+  "goal": { "colors": { "red": 4, "blue": 4, "green": 4 }, "moves": 12 },
+  "rules": { "minGroupSize": 3 },
+  "stars": { "three": 5, "two": 2 }
+}

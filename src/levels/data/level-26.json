@@ -1,0 +1,22 @@
+{
+  "id": "level-26",
+  "name": "Six-Color Hunt",
+  "grid": {
+    "rows": 7,
+    "cols": 6,
+    "cells": [
+      ["r", "r", "g", "g", "o", "o"],
+      ["r", "b", "g", "c", "o", "y"],
+      ["b", "b", "c", "c", "y", "y"],
+      ["p", "b", "r", "r", "g", "g"],
+      ["p", "p", "r", "o", "g", "c"],
+      ["o", "o", "b", "b", "c", "c"],
+      ["y", "y", "r", "r", "g", "o"]
+    ]
+  },
+  "goal": {
+    "colors": { "red": 4, "green": 4, "orange": 4, "cyan": 4 },
+    "moves": 13
+  },
+  "stars": { "three": 5, "two": 2 }
+}

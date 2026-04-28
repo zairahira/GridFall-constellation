@@ -7,6 +7,8 @@ const NORMAL_TILE_CODES = new Set<NonNullable<CellCode>>([
   'p',
   'y',
   'r',
+  'o',
+  'c',
 ]);
 const FROZEN_TILE_CODES = new Set<NonNullable<CellCode>>([
   'fb',
@@ -14,6 +16,8 @@ const FROZEN_TILE_CODES = new Set<NonNullable<CellCode>>([
   'fp',
   'fy',
   'fr',
+  'fo',
+  'fc',
 ]);
 const TRIPLE_FROZEN_TILE_CODES = new Set<NonNullable<CellCode>>([
   'ffb',
@@ -21,6 +25,8 @@ const TRIPLE_FROZEN_TILE_CODES = new Set<NonNullable<CellCode>>([
   'ffp',
   'ffy',
   'ffr',
+  'ffo',
+  'ffc',
 ]);
 
 const COLOR_BY_CODE: Record<string, TileColor> = {
@@ -29,6 +35,8 @@ const COLOR_BY_CODE: Record<string, TileColor> = {
   p: 'purple',
   y: 'yellow',
   r: 'red',
+  o: 'orange',
+  c: 'cyan',
 };
 
 export const parseCellCode = (code: CellCode): Cell => {
