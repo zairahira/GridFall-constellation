@@ -1,10 +1,8 @@
-import type {
-  GameControllerEvent,
-  GameControllerSnapshot,
-} from '../controller';
+import type { GameControllerSnapshot } from '../controller';
 import {
   computeStarsEarned,
   TILE_COLORS,
+  type Goal,
   type LevelDefinition,
   type TileColor,
 } from '../engine';
@@ -17,8 +15,6 @@ interface HudPanelProps {
   completedLevelIds: Set<string>;
   levelStars: Record<string, number>;
   nextLevel: LevelDefinition | null;
-  resolutionLabel: string;
-  eventLabel: string;
   onLevelChange: (levelId: string) => void;
   onReset: () => void;
   onNextLevel: () => void;
@@ -40,22 +36,21 @@ const getStatusLabel = (
 const getStatusTone = (status: GameControllerSnapshot['gameState']['status']) =>
   `status-pill status-pill--${status}`;
 
-const getEventChips = (events: GameControllerEvent[]) => {
-  if (events.length === 0) return ['idle'];
-  return events.map((event) => {
-    switch (event.type) {
-      case 'clear':
-        return `clear ${event.group.length}`;
-      case 'crack':
-        return `crack ${event.tiles.length + event.thawed.length}`;
-      case 'fall':
-        return `fall ${event.moves.length}`;
-      case 'win':
-        return 'win';
-      case 'lose':
-        return 'lose';
-    }
-  });
+const getGoalSummary = (goal: Goal): string => {
+  const movePart = `in ${goal.moves} move${goal.moves === 1 ? '' : 's'}`;
+
+  if (typeof goal.tiles === 'number') {
+    return `Clear ${goal.tiles} tile${goal.tiles === 1 ? '' : 's'} ${movePart}`;
+  }
+
+  if (goal.colors) {
+    const colorParts = (Object.entries(goal.colors) as [TileColor, number][])
+      .filter(([, n]) => typeof n === 'number')
+      .map(([color, n]) => `${n} ${color}`);
+    return `Clear ${colorParts.join(' and ')} ${movePart}`;
+  }
+
+  return `Use ${movePart}`;
 };
 
 const renderStars = (earned: number, total = 3): string =>
@@ -69,8 +64,6 @@ export const HudPanel = ({
   completedLevelIds,
   levelStars,
   nextLevel,
-  resolutionLabel,
-  eventLabel,
   onLevelChange,
   onReset,
   onNextLevel,
@@ -134,6 +127,11 @@ export const HudPanel = ({
               : `${totalLevels - completedCount} remaining`}
           </p>
         </div>
+      </div>
+
+      <div className="feed-card goal-card">
+        <span className="stat-label">Goal</span>
+        <p>{getGoalSummary(goal)}</p>
       </div>
 
       <div className="stats">
@@ -239,23 +237,6 @@ export const HudPanel = ({
         >
           Next Level
         </button>
-      </div>
-
-      <div className="feed-card">
-        <span className="stat-label">Tap Result</span>
-        <p>{resolutionLabel}</p>
-      </div>
-
-      <div className="feed-card">
-        <span className="stat-label">Event Stream</span>
-        <div className="event-chip-row">
-          {getEventChips(snapshot.pendingEvents).map((chip) => (
-            <span key={chip} className="event-chip">
-              {chip}
-            </span>
-          ))}
-        </div>
-        <p>{eventLabel}</p>
       </div>
     </section>
   );

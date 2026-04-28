@@ -5,8 +5,6 @@ export interface PersistedSettings {
   soundEnabled: boolean;
   reducedMotion: boolean;
   autoAdvance: boolean;
-  showEventFeed: boolean;
-  showDebugPanel: boolean;
 }
 
 export interface PersistedProgress {
@@ -50,8 +48,6 @@ export const loadSettings = (
     soundEnabled: stored.soundEnabled ?? defaults.soundEnabled,
     reducedMotion: stored.reducedMotion ?? defaults.reducedMotion,
     autoAdvance: stored.autoAdvance ?? defaults.autoAdvance,
-    showEventFeed: stored.showEventFeed ?? defaults.showEventFeed,
-    showDebugPanel: stored.showDebugPanel ?? defaults.showDebugPanel,
   };
 };
 
@@ -89,13 +85,4 @@ export const loadProgress = (): PersistedProgress => {
 
 export const saveProgress = (progress: PersistedProgress): void => {
   write(PROGRESS_KEY, JSON.stringify(progress));
-};
-
-export const clearProgress = (): void => {
-  try {
-    storage?.removeItem(SETTINGS_KEY);
-    storage?.removeItem(PROGRESS_KEY);
-  } catch {
-    // ignore
-  }
 };

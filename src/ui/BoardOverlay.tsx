@@ -1,8 +1,4 @@
-import {
-  computeStarsEarned,
-  type GameState,
-  type LevelDefinition,
-} from '../engine';
+import { type GameState, type LevelDefinition } from '../engine';
 import { getEndStateCopy } from './model';
 
 interface BoardOverlayProps {
@@ -14,14 +10,10 @@ interface BoardOverlayProps {
   onNextLevel: () => void;
 }
 
-const renderStars = (earned: number, total = 3): string =>
-  '★'.repeat(earned) + '☆'.repeat(Math.max(0, total - earned));
-
 export const BoardOverlay = ({
   gameState,
   currentLevelName,
   nextLevel,
-  starsEarned,
   onReset,
   onNextLevel,
 }: BoardOverlayProps) => {
@@ -31,11 +23,6 @@ export const BoardOverlay = ({
 
   const copy = getEndStateCopy(gameState);
   const nextLabel = nextLevel?.name ?? nextLevel?.id ?? 'Finish';
-  const turnStars =
-    gameState.status === 'win' && gameState.stars
-      ? computeStarsEarned(gameState.movesLeft, gameState.stars)
-      : 0;
-  const bestStars = Math.max(starsEarned, turnStars);
   const tilesGoalDisplay =
     typeof gameState.goal.tiles === 'number'
       ? `${gameState.tilesCleared} / ${gameState.goal.tiles}`
@@ -47,15 +34,6 @@ export const BoardOverlay = ({
         <p className="overlay-kicker">{currentLevelName}</p>
         <h2>{copy.title}</h2>
         <p className="overlay-body">{copy.body}</p>
-        {gameState.stars ? (
-          <p
-            className="overlay-stars"
-            aria-label={`Stars earned: ${turnStars} of 3`}
-          >
-            {renderStars(turnStars)}
-            {bestStars > turnStars ? ` (best ${renderStars(bestStars)})` : ''}
-          </p>
-        ) : null}
         <div className="overlay-metrics">
           <div>
             <span className="stat-label">Cleared</span>

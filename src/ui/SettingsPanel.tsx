@@ -2,12 +2,10 @@ interface SettingsPanelProps {
   autoAdvance: boolean;
   soundEnabled: boolean;
   reducedMotion: boolean;
-  showEventFeed: boolean;
   showDebugPanel: boolean;
   onAutoAdvanceChange: (value: boolean) => void;
   onSoundEnabledChange: (value: boolean) => void;
   onReducedMotionChange: (value: boolean) => void;
-  onShowEventFeedChange: (value: boolean) => void;
   onShowDebugPanelChange: (value: boolean) => void;
 }
 
@@ -15,12 +13,10 @@ export const SettingsPanel = ({
   autoAdvance,
   soundEnabled,
   reducedMotion,
-  showEventFeed,
   showDebugPanel,
   onAutoAdvanceChange,
   onSoundEnabledChange,
   onReducedMotionChange,
-  onShowEventFeedChange,
   onShowDebugPanelChange,
 }: SettingsPanelProps) => (
   <section className="panel settings-panel">
@@ -60,17 +56,6 @@ export const SettingsPanel = ({
       <input
         checked={autoAdvance}
         onChange={(event) => onAutoAdvanceChange(event.target.checked)}
-        type="checkbox"
-      />
-    </label>
-    <label className="toggle-row">
-      <span>
-        <strong>Show event feed</strong>
-        <small>Keep the controller event stream visible under the board.</small>
-      </span>
-      <input
-        checked={showEventFeed}
-        onChange={(event) => onShowEventFeedChange(event.target.checked)}
         type="checkbox"
       />
     </label>

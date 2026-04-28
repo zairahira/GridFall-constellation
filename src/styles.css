@@ -41,18 +41,18 @@ select {
 .app-shell {
   width: min(1120px, calc(100vw - 32px));
   margin: 0 auto;
-  padding: 32px 0 48px;
+  padding: 20px 0 32px;
   display: grid;
-  gap: 24px;
+  gap: 16px;
 }
 
 .app-shell--game {
-  grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
-  align-items: start;
+  width: min(680px, calc(100vw - 32px));
+  grid-template-columns: 1fr;
 }
 
 .panel {
-  padding: 24px;
+  padding: 20px;
   border: 1px solid rgba(148, 163, 184, 0.18);
   border-radius: 24px;
   background: rgba(15, 23, 42, 0.72);
@@ -85,32 +85,55 @@ h2 {
   color: #cbd5e1;
 }
 
-.shell-sidebar {
+.game-info-bar {
   display: grid;
-  gap: 18px;
-}
-
-.shell-sidebar > :nth-child(2) {
-  animation-delay: 90ms;
-}
-
-.hud-panel,
-.settings-panel {
-  display: grid;
-  gap: 18px;
-}
-
-.hero-block,
-.settings-heading {
-  display: grid;
-  gap: 10px;
-}
-
-.hero-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
+  grid-template-columns: auto 1fr auto;
   gap: 16px;
+  align-items: start;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  margin-bottom: 4px;
+}
+
+.game-info-bar p {
+  margin: 6px 0 0;
+  color: #e2e8f0;
+}
+
+.game-info-bar__moves {
+  text-align: right;
+}
+
+.moves-display {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  margin-top: 4px;
+}
+
+.game-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.game-footer {
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.game-stars {
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  margin: 0;
+  text-align: center;
+}
+
+.game-rule {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #94a3b8;
 }
 
 .stats {
@@ -220,6 +243,14 @@ h2 {
   border: 1px solid rgba(148, 163, 184, 0.18);
 }
 
+.action-button--nav {
+  background: rgba(30, 41, 59, 0.92);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  padding: 12px 20px;
+  font-size: 1.1rem;
+}
+
 .status-pill {
   padding: 8px 12px;
   border-radius: 999px;
@@ -247,7 +278,7 @@ h2 {
 
 .board-panel {
   display: grid;
-  gap: 16px;
+  gap: 12px;
   animation-delay: 140ms;
 }
 
@@ -257,7 +288,7 @@ h2 {
 
 .board-stage {
   width: 100%;
-  min-height: 520px;
+  min-height: 380px;
   border-radius: 24px;
   overflow: hidden;
   background:
@@ -431,12 +462,8 @@ h2 {
 
 @media (max-width: 768px) {
   .app-shell {
-    width: min(100vw - 24px, 1120px);
+    width: min(100vw - 24px, 680px);
     padding-top: 20px;
-  }
-
-  .app-shell--game {
-    grid-template-columns: 1fr;
   }
 
   .panel {
@@ -444,13 +471,15 @@ h2 {
     border-radius: 20px;
   }
 
-  .hero-row,
-  .toggle-row {
-    flex-direction: column;
-    align-items: start;
+  .game-info-bar {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .level-summary,
+  .game-info-bar__moves {
+    text-align: left;
+  }
+
   .overlay-metrics {
     grid-template-columns: 1fr;
   }
